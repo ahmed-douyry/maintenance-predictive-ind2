@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+*.log
+*.part
+mat_originaux/
+sorties_experience_*/
