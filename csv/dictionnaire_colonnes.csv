@@ -1,0 +1,17 @@
+colonne,fichier,signification,unite_ou_valeurs
+window_id,Toutes tables,Identifiant commun : numéro du fichier CWRU et position de début,texte
+v_0000 ... v_1023,signaux_fenetres.csv,Valeurs d’accélération d’une fenêtre à 12 kHz,unités du fichier CWRU
+record_id,metadonnees_fenetres.csv,Numéro du fichier MATLAB officiel,entier
+load,metadonnees_fenetres.csv,"Charge moteur : 0, 1, 2 ou 3 ; pas un identifiant de machine",HP
+label,metadonnees_fenetres.csv,"Classe cible 0=sain, 1=intérieur, 2=bille, 3=extérieur",entier
+classe,metadonnees_fenetres.csv,Nom explicite de la classe,texte
+severity,metadonnees_fenetres.csv,Diamètre du défaut provoqué ; ne représente pas une durée de vie,pouce
+split,metadonnees_fenetres.csv,"train, validation, source_test ou target_test",texte
+start / stop,metadonnees_fenetres.csv,Bornes de la fenêtre après rééchantillonnage et troncature,points à 12 kHz
+sample_rate,metadonnees_fenetres.csv,Fréquence d’acquisition originale,Hz
+sample_rate_after,metadonnees_fenetres.csv,Fréquence après préparation ; 12000 pour toutes les fenêtres,Hz
+sha256,fichiers_origine.csv,Empreinte de contrôle du fichier MATLAB téléchargé,hexadécimal
+url,fichiers_origine.csv,Adresse officielle CWRU du fichier d’origine,URL
+macro_f1,reference_metrics.csv et sorties_experience/metrics.csv,Moyenne des F1 des quatre classes,0 à 1
+fraction,Résultats et budgets,Fraction nominale d’étiquettes ; arrondie par classe,"0.01, 0.05, 0.2, 1.0"
+seed,Résultats et budgets,Graine du tirage et de l’initialisation,"17, 42 ou 2026"

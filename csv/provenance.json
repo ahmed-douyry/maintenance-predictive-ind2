@@ -1,0 +1,22 @@
+{
+  "source": "CWRU officiel ; signaux réels, pas de génération synthétique",
+  "shape": [
+    4521,
+    1024
+  ],
+  "float32_sha256": "091cf18120619a47702472daff70455be2adb89cb2f65dc21df10fac39e3ba66",
+  "files": {
+    "reference_metrics.csv": "095752fd96c11a088fd1e05673634d93993e28e1cddeca3cf5dade492601c8ba",
+    "reference_transfer_gaps.csv": "7075c03975fc217d9da364eb27f6eac88f959a4657442ae1adc2e45b865b0d40",
+    "reference_errors_by_class_severity.csv": "9c90ca36ca7334d5d527472630898ffc99677ea7e36ead7525c138b64ab680db",
+    "reference_summary.csv": "f28a6d5a1b9b5007444c1603d01ab762703c6d71820d7b068817cbc346e41742",
+    "reference_paired_deltas.csv": "7df601ccf79e28e3927f95c42b77c77462654611e9c550054210f16b4e52de77",
+    "classes.csv": "d2a9c50dbdf60d0565904c8adec5ba34ca616ca9e9a1567f402bcb0daf6c2b22",
+    "fichiers_origine.csv": "59dcaf7fcd82003fd645c37af3be78cc2acb2910b2c052a717fad7faecb2c4b0",
+    "metadonnees_fenetres.csv": "51bfc88ce088ac0e5e1e128da14a4e421450890ac6b6c155b7a3b349b204b967",
+    "signaux_fenetres.csv": "8091577260d47d0b07eee4796e631da703d2d19a808a525c2790a1bca7427516",
+    "caracteristiques_spectrales.csv": "d7e18ec0ae614792c2ff9360f5464e12b1e4a08907e7c2cb852c0b6ac9eb654a",
+    "reference_label_budgets.csv": "af417436ff5fa223073199fd7fb187485d8f9ca0c85346341f4a7b660404ea08"
+  },
+  "note": "Les résultats reference_* proviennent de l'exécution antérieure ; les résultats de ce notebook sont calculés séparément."
+}

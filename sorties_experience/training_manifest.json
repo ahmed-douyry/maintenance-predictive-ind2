@@ -1,0 +1,602 @@
+[
+  {
+    "key": "spectral_gb_s17_p001",
+    "method": "spectral_gb",
+    "seed": 17,
+    "fraction": 0.01,
+    "model_file": "models/spectral_gb_s17_p001.joblib",
+    "fit_seconds": 1.3520300639793277,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": null
+  },
+  {
+    "key": "cnn_scratch_s17_p001",
+    "method": "cnn_scratch",
+    "seed": 17,
+    "fraction": 0.01,
+    "model_file": "models/cnn_scratch_s17_p001.pt",
+    "fit_seconds": 0.796277002984425,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_finetune_s17_p001",
+    "method": "ssl_finetune",
+    "seed": 17,
+    "fraction": 0.01,
+    "model_file": "models/ssl_finetune_s17_p001.pt",
+    "fit_seconds": 0.7756427279964555,
+    "pretrain_seconds": 30.95821110799443,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_linear_s17_p001",
+    "method": "ssl_linear",
+    "seed": 17,
+    "fraction": 0.01,
+    "model_file": "models/ssl_linear_s17_p001.pt",
+    "fit_seconds": 0.4287555409828201,
+    "pretrain_seconds": 30.95821110799443,
+    "trainable_parameters": 260
+  },
+  {
+    "key": "ssl_noaug_s17_p001",
+    "method": "ssl_noaug",
+    "seed": 17,
+    "fraction": 0.01,
+    "model_file": "models/ssl_noaug_s17_p001.pt",
+    "fit_seconds": 0.7528694900101982,
+    "pretrain_seconds": 32.719446926988894,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "spectral_gb_s17_p005",
+    "method": "spectral_gb",
+    "seed": 17,
+    "fraction": 0.05,
+    "model_file": "models/spectral_gb_s17_p005.joblib",
+    "fit_seconds": 1.7747611149970908,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": null
+  },
+  {
+    "key": "cnn_scratch_s17_p005",
+    "method": "cnn_scratch",
+    "seed": 17,
+    "fraction": 0.05,
+    "model_file": "models/cnn_scratch_s17_p005.pt",
+    "fit_seconds": 3.757875195995439,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_finetune_s17_p005",
+    "method": "ssl_finetune",
+    "seed": 17,
+    "fraction": 0.05,
+    "model_file": "models/ssl_finetune_s17_p005.pt",
+    "fit_seconds": 2.899578756012488,
+    "pretrain_seconds": 30.95821110799443,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_linear_s17_p005",
+    "method": "ssl_linear",
+    "seed": 17,
+    "fraction": 0.05,
+    "model_file": "models/ssl_linear_s17_p005.pt",
+    "fit_seconds": 2.0646455840033013,
+    "pretrain_seconds": 30.95821110799443,
+    "trainable_parameters": 260
+  },
+  {
+    "key": "ssl_noaug_s17_p005",
+    "method": "ssl_noaug",
+    "seed": 17,
+    "fraction": 0.05,
+    "model_file": "models/ssl_noaug_s17_p005.pt",
+    "fit_seconds": 4.114437356998678,
+    "pretrain_seconds": 32.719446926988894,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "spectral_gb_s17_p020",
+    "method": "spectral_gb",
+    "seed": 17,
+    "fraction": 0.2,
+    "model_file": "models/spectral_gb_s17_p020.joblib",
+    "fit_seconds": 3.4974379280174617,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": null
+  },
+  {
+    "key": "cnn_scratch_s17_p020",
+    "method": "cnn_scratch",
+    "seed": 17,
+    "fraction": 0.2,
+    "model_file": "models/cnn_scratch_s17_p020.pt",
+    "fit_seconds": 6.1062986649922095,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_finetune_s17_p020",
+    "method": "ssl_finetune",
+    "seed": 17,
+    "fraction": 0.2,
+    "model_file": "models/ssl_finetune_s17_p020.pt",
+    "fit_seconds": 6.133841812988976,
+    "pretrain_seconds": 30.95821110799443,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_linear_s17_p020",
+    "method": "ssl_linear",
+    "seed": 17,
+    "fraction": 0.2,
+    "model_file": "models/ssl_linear_s17_p020.pt",
+    "fit_seconds": 2.5322528280084953,
+    "pretrain_seconds": 30.95821110799443,
+    "trainable_parameters": 260
+  },
+  {
+    "key": "ssl_noaug_s17_p020",
+    "method": "ssl_noaug",
+    "seed": 17,
+    "fraction": 0.2,
+    "model_file": "models/ssl_noaug_s17_p020.pt",
+    "fit_seconds": 6.491831690014806,
+    "pretrain_seconds": 32.719446926988894,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "spectral_gb_s17_p100",
+    "method": "spectral_gb",
+    "seed": 17,
+    "fraction": 1.0,
+    "model_file": "models/spectral_gb_s17_p100.joblib",
+    "fit_seconds": 12.504322962020524,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": null
+  },
+  {
+    "key": "cnn_scratch_s17_p100",
+    "method": "cnn_scratch",
+    "seed": 17,
+    "fraction": 1.0,
+    "model_file": "models/cnn_scratch_s17_p100.pt",
+    "fit_seconds": 34.013597040000604,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_finetune_s17_p100",
+    "method": "ssl_finetune",
+    "seed": 17,
+    "fraction": 1.0,
+    "model_file": "models/ssl_finetune_s17_p100.pt",
+    "fit_seconds": 35.68561934499303,
+    "pretrain_seconds": 30.95821110799443,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_linear_s17_p100",
+    "method": "ssl_linear",
+    "seed": 17,
+    "fraction": 1.0,
+    "model_file": "models/ssl_linear_s17_p100.pt",
+    "fit_seconds": 12.111396054009674,
+    "pretrain_seconds": 30.95821110799443,
+    "trainable_parameters": 260
+  },
+  {
+    "key": "ssl_noaug_s17_p100",
+    "method": "ssl_noaug",
+    "seed": 17,
+    "fraction": 1.0,
+    "model_file": "models/ssl_noaug_s17_p100.pt",
+    "fit_seconds": 33.46011824399466,
+    "pretrain_seconds": 32.719446926988894,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "spectral_gb_s42_p001",
+    "method": "spectral_gb",
+    "seed": 42,
+    "fraction": 0.01,
+    "model_file": "models/spectral_gb_s42_p001.joblib",
+    "fit_seconds": 1.3135142789979,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": null
+  },
+  {
+    "key": "cnn_scratch_s42_p001",
+    "method": "cnn_scratch",
+    "seed": 42,
+    "fraction": 0.01,
+    "model_file": "models/cnn_scratch_s42_p001.pt",
+    "fit_seconds": 0.73310934798792,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_finetune_s42_p001",
+    "method": "ssl_finetune",
+    "seed": 42,
+    "fraction": 0.01,
+    "model_file": "models/ssl_finetune_s42_p001.pt",
+    "fit_seconds": 0.73834085901035,
+    "pretrain_seconds": 32.51265079001314,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_linear_s42_p001",
+    "method": "ssl_linear",
+    "seed": 42,
+    "fraction": 0.01,
+    "model_file": "models/ssl_linear_s42_p001.pt",
+    "fit_seconds": 0.39629331801552325,
+    "pretrain_seconds": 32.51265079001314,
+    "trainable_parameters": 260
+  },
+  {
+    "key": "ssl_noaug_s42_p001",
+    "method": "ssl_noaug",
+    "seed": 42,
+    "fraction": 0.01,
+    "model_file": "models/ssl_noaug_s42_p001.pt",
+    "fit_seconds": 0.769014399003936,
+    "pretrain_seconds": 28.631749198015314,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "spectral_gb_s42_p005",
+    "method": "spectral_gb",
+    "seed": 42,
+    "fraction": 0.05,
+    "model_file": "models/spectral_gb_s42_p005.joblib",
+    "fit_seconds": 1.7253969910088927,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": null
+  },
+  {
+    "key": "cnn_scratch_s42_p005",
+    "method": "cnn_scratch",
+    "seed": 42,
+    "fraction": 0.05,
+    "model_file": "models/cnn_scratch_s42_p005.pt",
+    "fit_seconds": 2.0719292070134543,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_finetune_s42_p005",
+    "method": "ssl_finetune",
+    "seed": 42,
+    "fraction": 0.05,
+    "model_file": "models/ssl_finetune_s42_p005.pt",
+    "fit_seconds": 1.865022070996929,
+    "pretrain_seconds": 32.51265079001314,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_linear_s42_p005",
+    "method": "ssl_linear",
+    "seed": 42,
+    "fraction": 0.05,
+    "model_file": "models/ssl_linear_s42_p005.pt",
+    "fit_seconds": 0.840768861991819,
+    "pretrain_seconds": 32.51265079001314,
+    "trainable_parameters": 260
+  },
+  {
+    "key": "ssl_noaug_s42_p005",
+    "method": "ssl_noaug",
+    "seed": 42,
+    "fraction": 0.05,
+    "model_file": "models/ssl_noaug_s42_p005.pt",
+    "fit_seconds": 1.9565477510041092,
+    "pretrain_seconds": 28.631749198015314,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "spectral_gb_s42_p020",
+    "method": "spectral_gb",
+    "seed": 42,
+    "fraction": 0.2,
+    "model_file": "models/spectral_gb_s42_p020.joblib",
+    "fit_seconds": 3.2460355829971377,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": null
+  },
+  {
+    "key": "cnn_scratch_s42_p020",
+    "method": "cnn_scratch",
+    "seed": 42,
+    "fraction": 0.2,
+    "model_file": "models/cnn_scratch_s42_p020.pt",
+    "fit_seconds": 6.060407691024011,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_finetune_s42_p020",
+    "method": "ssl_finetune",
+    "seed": 42,
+    "fraction": 0.2,
+    "model_file": "models/ssl_finetune_s42_p020.pt",
+    "fit_seconds": 6.727673123008572,
+    "pretrain_seconds": 32.51265079001314,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_linear_s42_p020",
+    "method": "ssl_linear",
+    "seed": 42,
+    "fraction": 0.2,
+    "model_file": "models/ssl_linear_s42_p020.pt",
+    "fit_seconds": 2.539007182000205,
+    "pretrain_seconds": 32.51265079001314,
+    "trainable_parameters": 260
+  },
+  {
+    "key": "ssl_noaug_s42_p020",
+    "method": "ssl_noaug",
+    "seed": 42,
+    "fraction": 0.2,
+    "model_file": "models/ssl_noaug_s42_p020.pt",
+    "fit_seconds": 7.287412620004034,
+    "pretrain_seconds": 28.631749198015314,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "spectral_gb_s42_p100",
+    "method": "spectral_gb",
+    "seed": 42,
+    "fraction": 1.0,
+    "model_file": "models/spectral_gb_s42_p100.joblib",
+    "fit_seconds": 12.870850629988126,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": null
+  },
+  {
+    "key": "cnn_scratch_s42_p100",
+    "method": "cnn_scratch",
+    "seed": 42,
+    "fraction": 1.0,
+    "model_file": "models/cnn_scratch_s42_p100.pt",
+    "fit_seconds": 31.917616498016287,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_finetune_s42_p100",
+    "method": "ssl_finetune",
+    "seed": 42,
+    "fraction": 1.0,
+    "model_file": "models/ssl_finetune_s42_p100.pt",
+    "fit_seconds": 31.55975393098197,
+    "pretrain_seconds": 32.51265079001314,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_linear_s42_p100",
+    "method": "ssl_linear",
+    "seed": 42,
+    "fraction": 1.0,
+    "model_file": "models/ssl_linear_s42_p100.pt",
+    "fit_seconds": 12.2416539999831,
+    "pretrain_seconds": 32.51265079001314,
+    "trainable_parameters": 260
+  },
+  {
+    "key": "ssl_noaug_s42_p100",
+    "method": "ssl_noaug",
+    "seed": 42,
+    "fraction": 1.0,
+    "model_file": "models/ssl_noaug_s42_p100.pt",
+    "fit_seconds": 32.91545643701102,
+    "pretrain_seconds": 28.631749198015314,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "spectral_gb_s2026_p001",
+    "method": "spectral_gb",
+    "seed": 2026,
+    "fraction": 0.01,
+    "model_file": "models/spectral_gb_s2026_p001.joblib",
+    "fit_seconds": 1.2813957659818698,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": null
+  },
+  {
+    "key": "cnn_scratch_s2026_p001",
+    "method": "cnn_scratch",
+    "seed": 2026,
+    "fraction": 0.01,
+    "model_file": "models/cnn_scratch_s2026_p001.pt",
+    "fit_seconds": 0.7343959549907595,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_finetune_s2026_p001",
+    "method": "ssl_finetune",
+    "seed": 2026,
+    "fraction": 0.01,
+    "model_file": "models/ssl_finetune_s2026_p001.pt",
+    "fit_seconds": 0.7462556480022613,
+    "pretrain_seconds": 32.77720438700635,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_linear_s2026_p001",
+    "method": "ssl_linear",
+    "seed": 2026,
+    "fraction": 0.01,
+    "model_file": "models/ssl_linear_s2026_p001.pt",
+    "fit_seconds": 0.4086857259972021,
+    "pretrain_seconds": 32.77720438700635,
+    "trainable_parameters": 260
+  },
+  {
+    "key": "ssl_noaug_s2026_p001",
+    "method": "ssl_noaug",
+    "seed": 2026,
+    "fraction": 0.01,
+    "model_file": "models/ssl_noaug_s2026_p001.pt",
+    "fit_seconds": 0.8687105959979817,
+    "pretrain_seconds": 31.87369621102698,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "spectral_gb_s2026_p005",
+    "method": "spectral_gb",
+    "seed": 2026,
+    "fraction": 0.05,
+    "model_file": "models/spectral_gb_s2026_p005.joblib",
+    "fit_seconds": 1.7278042089892551,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": null
+  },
+  {
+    "key": "cnn_scratch_s2026_p005",
+    "method": "cnn_scratch",
+    "seed": 2026,
+    "fraction": 0.05,
+    "model_file": "models/cnn_scratch_s2026_p005.pt",
+    "fit_seconds": 1.8701421610021498,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_finetune_s2026_p005",
+    "method": "ssl_finetune",
+    "seed": 2026,
+    "fraction": 0.05,
+    "model_file": "models/ssl_finetune_s2026_p005.pt",
+    "fit_seconds": 1.8219727329851594,
+    "pretrain_seconds": 32.77720438700635,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_linear_s2026_p005",
+    "method": "ssl_linear",
+    "seed": 2026,
+    "fraction": 0.05,
+    "model_file": "models/ssl_linear_s2026_p005.pt",
+    "fit_seconds": 0.8185043210105505,
+    "pretrain_seconds": 32.77720438700635,
+    "trainable_parameters": 260
+  },
+  {
+    "key": "ssl_noaug_s2026_p005",
+    "method": "ssl_noaug",
+    "seed": 2026,
+    "fraction": 0.05,
+    "model_file": "models/ssl_noaug_s2026_p005.pt",
+    "fit_seconds": 2.10561372799566,
+    "pretrain_seconds": 31.87369621102698,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "spectral_gb_s2026_p020",
+    "method": "spectral_gb",
+    "seed": 2026,
+    "fraction": 0.2,
+    "model_file": "models/spectral_gb_s2026_p020.joblib",
+    "fit_seconds": 3.216770893021021,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": null
+  },
+  {
+    "key": "cnn_scratch_s2026_p020",
+    "method": "cnn_scratch",
+    "seed": 2026,
+    "fraction": 0.2,
+    "model_file": "models/cnn_scratch_s2026_p020.pt",
+    "fit_seconds": 6.364542434021132,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_finetune_s2026_p020",
+    "method": "ssl_finetune",
+    "seed": 2026,
+    "fraction": 0.2,
+    "model_file": "models/ssl_finetune_s2026_p020.pt",
+    "fit_seconds": 6.631648888986092,
+    "pretrain_seconds": 32.77720438700635,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_linear_s2026_p020",
+    "method": "ssl_linear",
+    "seed": 2026,
+    "fraction": 0.2,
+    "model_file": "models/ssl_linear_s2026_p020.pt",
+    "fit_seconds": 3.7755490569979884,
+    "pretrain_seconds": 32.77720438700635,
+    "trainable_parameters": 260
+  },
+  {
+    "key": "ssl_noaug_s2026_p020",
+    "method": "ssl_noaug",
+    "seed": 2026,
+    "fraction": 0.2,
+    "model_file": "models/ssl_noaug_s2026_p020.pt",
+    "fit_seconds": 7.060633579996647,
+    "pretrain_seconds": 31.87369621102698,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "spectral_gb_s2026_p100",
+    "method": "spectral_gb",
+    "seed": 2026,
+    "fraction": 1.0,
+    "model_file": "models/spectral_gb_s2026_p100.joblib",
+    "fit_seconds": 13.444310594000854,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": null
+  },
+  {
+    "key": "cnn_scratch_s2026_p100",
+    "method": "cnn_scratch",
+    "seed": 2026,
+    "fraction": 1.0,
+    "model_file": "models/cnn_scratch_s2026_p100.pt",
+    "fit_seconds": 31.848595849995036,
+    "pretrain_seconds": 0.0,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_finetune_s2026_p100",
+    "method": "ssl_finetune",
+    "seed": 2026,
+    "fraction": 1.0,
+    "model_file": "models/ssl_finetune_s2026_p100.pt",
+    "fit_seconds": 33.89409164400422,
+    "pretrain_seconds": 32.77720438700635,
+    "trainable_parameters": 23108
+  },
+  {
+    "key": "ssl_linear_s2026_p100",
+    "method": "ssl_linear",
+    "seed": 2026,
+    "fraction": 1.0,
+    "model_file": "models/ssl_linear_s2026_p100.pt",
+    "fit_seconds": 12.245310996018816,
+    "pretrain_seconds": 32.77720438700635,
+    "trainable_parameters": 260
+  },
+  {
+    "key": "ssl_noaug_s2026_p100",
+    "method": "ssl_noaug",
+    "seed": 2026,
+    "fraction": 1.0,
+    "model_file": "models/ssl_noaug_s2026_p100.pt",
+    "fit_seconds": 31.94186737498967,
+    "pretrain_seconds": 31.87369621102698,
+    "trainable_parameters": 23108
+  }
+]
