@@ -1,0 +1,8 @@
+{
+  "models_reloaded": 60,
+  "predictions_recomputed_from_checkpoints": 164880,
+  "predicted_classes_exact_match": true,
+  "max_probability_absolute_difference": 0.0,
+  "probability_absolute_tolerance": 1e-06,
+  "training_performed": false
+}

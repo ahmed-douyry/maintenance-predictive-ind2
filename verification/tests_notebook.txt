@@ -1,0 +1,12 @@
+test_augmentations_shape_and_mask (test_notebook_protocol.NotebookProtocol.test_augmentations_shape_and_mask) ... ok
+test_budget_nested_and_rounding_per_class (test_notebook_protocol.NotebookProtocol.test_budget_nested_and_rounding_per_class) ... ok
+test_contrastive_gradient_and_invalid_batch (test_notebook_protocol.NotebookProtocol.test_contrastive_gradient_and_invalid_batch) ... ok
+test_encoder_dimensions_and_parameters (test_notebook_protocol.NotebookProtocol.test_encoder_dimensions_and_parameters) ... ok
+test_exact_mat_channel_99 (test_notebook_protocol.NotebookProtocol.test_exact_mat_channel_99) ... ok
+test_normalization_is_per_window (test_notebook_protocol.NotebookProtocol.test_normalization_is_per_window) ... ok
+test_split_guard_and_duplicate_detection (test_notebook_protocol.NotebookProtocol.test_split_guard_and_duplicate_detection) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.570s
+
+OK

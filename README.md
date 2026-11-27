@@ -1,5 +1,8 @@
 # Maintenance prédictive à étiquettes rares — IND-2
 
+**Ahmed Douyry · Imane Mekkaoui · Yazid Essoktani**
+Master SDIA · ENSET Mohammedia · Intelligence artificielle avancée · 2026-2027
+
 Un **notebook Jupyter autonome** pour étudier si le pré-entraînement auto-supervisé améliore le diagnostic vibratoire lorsque les étiquettes sont rares, et si ce gain subsiste sous changement de charge moteur.
 
 **Ouvrir : [Maintenance_predictive_IND2_complet.ipynb](Maintenance_predictive_IND2_complet.ipynb).** Toutes les explications, les fonctions et les étapes d’apprentissage sont dans ses cellules. Aucun script Python extérieur n’est nécessaire.
@@ -8,16 +11,23 @@ Un **notebook Jupyter autonome** pour étudier si le pré-entraînement auto-sup
 
 | Élément | Rôle |
 | --- | --- |
-| `Maintenance_predictive_IND2_complet.ipynb` | 66 cellules, dont 33 cellules Python exécutées : données, modèles, apprentissage, graphiques, erreurs et prédiction |
+| `Maintenance_predictive_IND2_complet.ipynb` | 68 cellules, dont 35 cellules Python exécutées : données, modèles, apprentissage, graphiques, erreurs et prédiction |
 | `csv/signaux_fenetres.csv` | 4 521 fenêtres réelles de 1 024 points, identifiées par `window_id` |
 | `csv/metadonnees_fenetres.csv` | Classes, charges, acquisitions d’origine et partitions |
 | `csv/caracteristiques_spectrales.csv` | 40 caractéristiques par fenêtre |
 | `csv/fichiers_origine.csv` | URL officielles, fréquences et SHA-256 des 40 fichiers CWRU sélectionnés |
 | `csv/dictionnaire_colonnes.csv` | Signification des colonnes et unités |
 | `sorties_experience/` | Scores, prédictions, figures, historiques et checkpoints de l’exécution validée |
-| `bibliographie.csv` | 20 références préparatoires et niveau de consultation |
-| `requirements.txt` | Versions de l’environnement de référence |
+| `bibliographie.csv` et `references.bib` | 20 références préparatoires, niveau de consultation et export BibTeX |
+| `docs/protocole_experimental.md` | Protocole scientifique, réglages et limites |
+| `requirements.txt` | Versions des bibliothèques principales |
+| `requirements.lock.txt` | Environnement complet installé et vérifié pour cette livraison |
 | `verification_notebook.json` | Vérification de l’exécution autonome |
+| `executer_notebook.py` | Commande unique de relecture ou de réentraînement, dans un dossier isolé |
+| `verifier_projet.py` | Audit des données, modèles, métriques, annotations et livrables |
+| `tests/` | Tests du code effectivement contenu dans le notebook |
+| `presentation/` | PowerPoint modifiable, PDF, notes, sources des images et lien Canva |
+| `verification/` | Preuves de l’audit final et de la reproduction |
 
 ## Démarrer
 
@@ -27,19 +37,52 @@ Environnement de référence : **Python 3.12, Linux, PyTorch CPU**.
 python3 -m venv .venv
 # Linux / macOS
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.lock.txt
 ```
+
+## Vérifier ou reproduire depuis un terminal
+
+Depuis le dossier cloné, avec l’environnement activé :
+
+```bash
+# Tests des fonctions contenues dans le notebook
+python -m unittest discover -s tests -v
+
+# Audit des données, des métriques et des livrables enregistrés
+python verifier_projet.py
+
+# Vérifier aussi les prédictions en rechargeant les 60 checkpoints
+python verifier_projet.py --modeles
+
+# Relire toutes les cellules, sans réentraîner les modèles fournis
+python executer_notebook.py
+
+# Reproduction complète : 60 modèles aval et 6 pré-entraînements
+python executer_notebook.py --reentrainer --sortie reproductions/experience_complete
+```
+
+Le dossier de sortie doit être nouveau ou vide. Les résultats livrés ne sont jamais écrasés. La relance complète utilise le Python courant, les CSV du dépôt, le CPU et les graines fixées ; elle ne change ni les hyperparamètres ni les partitions après consultation des tests. Elle vérifie une reproduction, pas une validation indépendante. Les téléchargements MATLAB restent facultatifs. Le temps dépend du processeur. Le fichier `execution.json` distingue la réussite de l’exécution et la concordance des scores/prédictions avec la référence.
+
+## Ouvrir le notebook
 
 Ouvrir le notebook avec VS Code ou Jupyter, sélectionner cet environnement Python, puis **Exécuter tout**. Conserver `csv/` à côté du notebook. Les sorties enregistrées sont consultables immédiatement sur GitHub, sans installation.
 
 La cellule de configuration propose deux usages :
 
 - `REENTRAINER = True` : réentraîner tous les modèles depuis les CSV. Une nouvelle exécution est conservée dans un dossier distinct si les résultats existants sont déjà présents. L’exécution vérifiée a pris environ 12 minutes sur la machine utilisée ; le temps dépend du processeur.
-- `REENTRAINER = False` : relire les résultats et les modèles fournis, après vérification de la configuration et des données, sans relancer les apprentissages.
+- `REENTRAINER = False` (**défaut**) : relire les résultats et les modèles fournis, après vérification de la configuration et des données, sans relancer les apprentissages.
 
 `REGENERER_CSV_DEPUIS_MAT = True` permet de reconstruire les CSV depuis les acquisitions MATLAB officielles. Cette étape facultative nécessite Internet. Avec les CSV fournis et les bibliothèques installées, le calcul fonctionne hors ligne.
 
 Les CSV `reference_*` correspondent à l’exécution antérieure et servent uniquement au contrôle de reproduction. Ils ne sont pas utilisés pour régler les modèles.
+
+## Option Google Colab
+
+Le dépôt est privé. Télécharger son ZIP depuis une session GitHub autorisée, l’extraire et placer le dossier du projet dans Google Drive, ou utiliser un dossier Colab déjà extrait. Aucun jeton GitHub n’est à inscrire dans le notebook.
+
+Le montage de Drive est **facultatif**. Pour l’activer dans Colab, définir `UTILISER_GOOGLE_DRIVE = True` et renseigner `DOSSIER_PROJET_DRIVE` avec le chemin exact du dossier contenant `csv/signaux_fenetres.csv`. En local, garder `False`. La recherche aléatoire du premier dossier CSV de tout le Drive a été supprimée.
+
+Le calcul de référence a été vérifié sous Linux, Python 3.12 et les versions de `requirements.txt`. L’authentification Drive et le runtime Colab ne sont pas annoncés comme testés ; des versions différentes peuvent modifier les résultats ou les durées.
 
 ## Expérience
 
@@ -77,6 +120,14 @@ Cette étude porte sur le **diagnostic sous changement de charge d’un même ba
 
 Les données sélectionnées ne constituent pas des trajectoires jusqu’à la panne : aucune durée de vie résiduelle ni score NASA n’est calculé. Une étude de pronostic nécessiterait un protocole distinct, par exemple sur PRONOSTIA ou XJTU-SY.
 
-L’article scientifique reste à rédiger en dernier. Assistance IA utilisée pour la préparation du code, la structuration du notebook et l’aide à l’analyse ; les auteurs restent responsables de vérifier et comprendre le contenu. Les références les plus proches doivent être lues intégralement avant l’article.
+## Présentation et portée de la remise
+
+La [présentation finale](presentation/README.md) contient 15 diapositives en 16:9, le PowerPoint modifiable, le PDF et les notes pour 12 minutes. Les sources des images distinguent les photos réelles, les illustrations et les activations calculées.
+
+Cette livraison finalise **le code, les résultats et la présentation**. L’article Word/PDF est exclu de cette mise à jour à la demande des auteurs ; il reste nécessaire pour la remise complète du module. Le périmètre du catalogue mentionne le transfert inter-machine : le protocole actuel teste des charges différentes du même banc. L’acceptation de cette portée doit être confirmée avec l’enseignant. La répartition réelle des contributions doit être renseignée par les membres du groupe.
+
+Les 20 références sont une bibliographie préparatoire, majoritairement de 2024 à 2026. Les niveaux de consultation sont conservés dans le CSV : aucune lecture intégrale supplémentaire ne doit être déduite d’un contrôle technique des liens.
+
+Assistance IA utilisée pour la préparation du code, la structuration du notebook, l’aide à l’analyse, la présentation et les vérifications techniques ; les auteurs restent responsables de vérifier et comprendre le contenu. Les références les plus proches doivent être lues intégralement avant l’article.
 
 Les chemins affichés dans les sorties du notebook ont été rendus relatifs lors de la préparation du dépôt ; les calculs, scores et poids sont inchangés.

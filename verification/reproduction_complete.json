@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "mode": "entrainement",
+  "completed_utc": "2026-11-27T21:31:58.293768+00:00",
+  "python": "3.12.3",
+  "elapsed_seconds": 1018.4233213910193,
+  "notebook_source_sha256": "330689672f821de70cc0317eb304c7e55966a551a386d881eb98e0571bc95a5a",
+  "code_cells": 35,
+  "executed_cells": 35,
+  "isolated": true,
+  "new_training": true,
+  "original_results_overwritten": false,
+  "comparison_to_supplied_results": {
+    "reference_metric_rows": 180,
+    "prediction_rows_compared": 164880,
+    "max_macro_f1_absolute_difference": 0.0,
+    "predicted_classes_exact_match": true,
+    "max_probability_absolute_difference": 0.0,
+    "scientific_results_match_reference": true,
+    "timings_compared": false
+  },
+  "models_retrained": 60,
+  "ssl_encoders_retrained": 6
+}

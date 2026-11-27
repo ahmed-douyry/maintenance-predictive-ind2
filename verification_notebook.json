@@ -1,6 +1,13 @@
 {
   "status": "passed",
-  "python_cells": 33,
+  "python_cells": 35,
+  "notebook_cells": 68,
+  "embedded_figures": 6,
   "isolated_from_project": true,
-  "training": "60 modèles appris depuis les CSV dans les cellules"
+  "default_mode": "read_supplied_results",
+  "retraining_verified": true,
+  "retrained_models": 60,
+  "ssl_encoders": 6,
+  "scientific_results_match_reference": true,
+  "details": "verification/reproduction_complete.json"
 }

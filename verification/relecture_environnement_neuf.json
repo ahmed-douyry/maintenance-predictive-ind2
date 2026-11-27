@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "mode": "lecture",
+  "completed_utc": "2026-11-27T21:28:46.274021+00:00",
+  "python": "3.12.3",
+  "elapsed_seconds": 38.88765989599051,
+  "notebook_source_sha256": "5d4d7bd4b9dcacffdb60290269ea16c631c0390c2903d48441a5b3ebb175a489",
+  "code_cells": 35,
+  "executed_cells": 35,
+  "embedded_png_figures": 6,
+  "isolated": true,
+  "new_training": false,
+  "original_results_overwritten": false,
+  "scientific_function_definitions_unchanged": true,
+  "default_mode": "relecture",
+  "colab_mount_optional": true
+}

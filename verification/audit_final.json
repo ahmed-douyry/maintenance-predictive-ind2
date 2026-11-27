@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "audit_utc": "2026-11-27T23:00:19.643187+00:00",
+  "python": "3.12.3",
+  "environment": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0"
+  },
+  "checks": [
+    "notebook_syntaxe_configuration_et_sorties",
+    "integrite_csv_classes_effectifs_decoupage_gardes",
+    "budgets_reels_et_annotations_imbriquees_sans_test",
+    "60_modeles_6_encodeurs_historiques_et_gel_avant_test",
+    "164880_predictions_alignees_180_F1_accuracy_logloss_recalcules",
+    "moyennes_ecarts_types_48_deltas_erreurs_efficacite_et_120_ecarts_transfert",
+    "4521_fois_40_caracteristiques_recalculees_depuis_le_notebook",
+    "40_MAT_SHA256_et_4521_fenetres_reconstruites_exactement",
+    "presentation_15_pages_16_9_noms_resultats_et_notes"
+  ],
+  "notebook_cells": 68,
+  "python_cells": 35,
+  "models": 60,
+  "ssl_encoders": 6,
+  "windows": 4521,
+  "metric_rows": 180,
+  "prediction_rows": 164880,
+  "paired_comparisons": 48,
+  "new_training_performed_by_this_audit": false,
+  "checkpoint_verification": {
+    "models_reloaded": 60,
+    "predictions_recomputed_from_checkpoints": 164880,
+    "predicted_classes_exact_match": true,
+    "max_probability_absolute_difference": 0.0,
+    "probability_absolute_tolerance": 1e-06,
+    "training_performed": false
+  },
+  "installation_neuve_verified": true,
+  "notebook_protocol_tests_passed": 7,
+  "complete_retraining_comparison": {
+    "reference_metric_rows": 180,
+    "prediction_rows_compared": 164880,
+    "max_macro_f1_absolute_difference": 0.0,
+    "predicted_classes_exact_match": true,
+    "max_probability_absolute_difference": 0.0,
+    "scientific_results_match_reference": true,
+    "timings_compared": false
+  }
+}
