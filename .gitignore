@@ -9,3 +9,6 @@ sorties_experience_*/
 reproductions/
 verification/dernier_audit.json
 verification/dernier_audit_*.json
+analyse_reproduction_*/
+transfert_reproduction_*/
+rul_reproduction_*/
