@@ -49,3 +49,17 @@ class Partitions(unittest.TestCase):
         self.assertTrue(g.bearing.is_unique)
         self.assertEqual(set(g.bearing),set(TRUTH))
         np.testing.assert_allclose(g.rul_min,g.bearing.map(TRUTH)/60)
+
+class Reprise(unittest.TestCase):
+    def test_nasa_donnees_invalides(self):
+        for true,pred in [([],[]),([1],[1,2]),([1],[np.inf]),([[1,2]],[[1,2]])]:
+            with self.assertRaises(ValueError):
+                rul_metrics(true,pred)
+
+    def test_nasa_somme_par_roulement(self):
+        real=np.array([10.,35.,7.,18.])
+        pred=np.array([23.,22.,7.,17.])
+        parts=[rul_metrics(real[i:i+2],pred[i:i+2]) for i in (0,2)]
+        total=rul_metrics(real,pred)
+        self.assertAlmostEqual(total["NASA"],sum(part["NASA"] for part in parts))
+        self.assertAlmostEqual(total["NASA_moyen"],total["NASA"]/4)

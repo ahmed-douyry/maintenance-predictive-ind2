@@ -8,7 +8,7 @@ from sklearn.metrics import r2_score,accuracy_score,precision_recall_fscore_supp
 def rul_metrics(truth,pred):
     truth=np.asarray(truth,dtype=float)
     pred=np.asarray(pred,dtype=float)
-    if not truth.size or truth.shape!=pred.shape or not np.isfinite([truth,pred]).all():
+    if truth.ndim != 1 or not truth.size or truth.shape!=pred.shape or not np.isfinite([truth,pred]).all():
         raise ValueError("Paires de RUL finies et alignées attendues")
     err=pred-truth
     a=np.where(err<0,-err/13,err/10)
