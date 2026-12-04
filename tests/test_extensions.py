@@ -63,3 +63,14 @@ class Reprise(unittest.TestCase):
         total=rul_metrics(real,pred)
         self.assertAlmostEqual(total["NASA"],sum(part["NASA"] for part in parts))
         self.assertAlmostEqual(total["NASA_moyen"],total["NASA"]/4)
+
+    def test_acquisition_partagee_rejetee(self):
+        from pathlib import Path
+        import pandas as pd
+        from extensions.acquisitions import partitions
+        meta=pd.read_csv(Path(__file__).resolve().parents[1]/"csv/metadonnees_fenetres.csv")
+        split=partitions(meta)
+        self.assertEqual(split.groupby("record_id").split.nunique().max(),1)
+        meta.loc[0,"load"]=1
+        with self.assertRaisesRegex(ValueError,"acquisition"):
+            partitions(meta)

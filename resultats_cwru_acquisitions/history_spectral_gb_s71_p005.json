@@ -1,0 +1,6 @@
+{
+  "val_loss": 0.30132852018450695,
+  "max_depth": 1,
+  "learning_rate": 0.1,
+  "n_estimators": 100
+}

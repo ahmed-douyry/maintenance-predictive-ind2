@@ -1,5 +1,6 @@
 """Recalculer les tableaux scientifiques à partir des prédictions individuelles."""
 from pathlib import Path
+import json
 import numpy as np
 import pandas as pd
 from scipy.special import logsumexp
@@ -67,6 +68,15 @@ def analyse(root,out):
     piv=mf[mf.fraction==0].pivot(index=["method","seed"],columns="domain",values="macro_f1")
     piv.assign(ecart=piv.cwru_2hp-piv.mfpt).to_csv(out/"ecart_inter_machine.csv")
     budgets=pd.read_csv(root/"sorties_experience/label_budgets.csv")[["seed","fraction","total_labeled"]]
+    window_meta=pd.read_csv(root/"csv/metadonnees_fenetres.csv").set_index("window_id")
+    counts=[]
+    for selected in json.loads((root/"sorties_experience/label_selections.json").read_text()):
+        train=window_meta.loc[selected["train_window_ids"],"record_id"]
+        val=window_meta.loc[selected["validation_window_ids"],"record_id"]
+        counts.append(dict(graine=selected["seed"],budget=selected["fraction"],fenetres=len(train)+len(val),
+            acquisitions_train=train.nunique(),acquisitions_validation=val.nunique(),
+            acquisitions_distinctes=len(set(train)|set(val))))
+    pd.DataFrame(counts).to_csv(out/"cout_acquisitions_cwru.csv",index=False)
     a=cw.merge(budgets,on=["seed","fraction"])
     paired=a[a.method=="ssl_finetune"].merge(a[a.method=="cnn_scratch"],on=["seed","domain"],suffixes=("_ssl","_cnn"))
     paired["gain"]=paired.macro_f1_ssl-paired.macro_f1_cnn
