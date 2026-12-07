@@ -12,3 +12,6 @@ verification/dernier_audit_*.json
 analyse_reproduction_*/
 transfert_reproduction_*/
 rul_reproduction_*/
+
+# Archives officielles XJTU-SY (> 4 Gio), empreintes dans verification/.
+donnees_brutes/

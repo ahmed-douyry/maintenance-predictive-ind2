@@ -74,3 +74,19 @@ class Reprise(unittest.TestCase):
         meta.loc[0,"load"]=1
         with self.assertRaisesRegex(ValueError,"acquisition"):
             partitions(meta)
+
+    def test_xjtu_complet_couverture_et_voies(self):
+        from pathlib import Path
+        import pandas as pd
+        root=Path(__file__).resolve().parents[1]
+        full=root/"donnees_xjtu_completes"
+        meta=pd.read_csv(full/"acquisitions.csv")
+        x=np.load(full/"signaux.npz")["x"]
+        self.assertEqual(x.shape,(9216,2,1024))
+        self.assertTrue(np.isfinite(x).all())
+        for _,g in meta.groupby("bearing"):
+            np.testing.assert_array_equal(g.age_min,np.arange(len(g)))
+            np.testing.assert_array_equal(g.rul_min,np.arange(len(g)-1,-1,-1))
+        pilot=pd.read_csv(root/"donnees_transfert/xjtu.csv")
+        self.assertEqual(meta.loc[meta.regime==1,"sha256"].to_list(),pilot.sha256.to_list())
+        np.testing.assert_array_equal(x[meta.regime==1],np.load(root/"donnees_transfert/xjtu.npz")["x"])
