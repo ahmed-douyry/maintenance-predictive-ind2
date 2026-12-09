@@ -90,3 +90,16 @@ class Reprise(unittest.TestCase):
         pilot=pd.read_csv(root/"donnees_transfert/xjtu.csv")
         self.assertEqual(meta.loc[meta.regime==1,"sha256"].to_list(),pilot.sha256.to_list())
         np.testing.assert_array_equal(x[meta.regime==1],np.load(root/"donnees_transfert/xjtu.npz")["x"])
+
+    def test_mfpt_cible_seule_cohorte(self):
+        from pathlib import Path
+        import pandas as pd
+        root=Path(__file__).resolve().parents[1]
+        p=pd.read_csv(root/"resultats_transfert_reprise/comparaison/predictions.csv.gz")
+        meta=pd.read_csv(root/"donnees_transfert/mfpt.csv")
+        cohort=meta.index[meta.split=="test"]
+        target=p[p.method=="scratch_cible"]
+        self.assertEqual(target.groupby(["seed","fraction"]).ngroups,12)
+        for _,g in target.groupby(["seed","fraction"]):
+            np.testing.assert_array_equal(g.row,cohort)
+            np.testing.assert_array_equal(g.true,meta.loc[cohort,"label"])
