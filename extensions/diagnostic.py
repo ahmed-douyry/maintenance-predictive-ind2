@@ -64,7 +64,7 @@ def fit_cnn(net,x,y,ids,seed,steps):
 
 def experiment_mfpt(root,out):
     torch.set_num_threads(1)
-    out.mkdir(parents=True,exist_ok=True)
+    out.mkdir(parents=True,exist_ok=False)
     meta=pd.read_csv(root/"csv/metadonnees_fenetres.csv")
     features=pd.read_csv(root/"csv/caracteristiques_spectrales.csv").set_index("window_id").loc[meta.window_id].to_numpy()
     raw=pd.read_csv(root/"csv/signaux_fenetres.csv").set_index("window_id").loc[meta.window_id].to_numpy(np.float32)
@@ -115,4 +115,8 @@ def experiment_mfpt(root,out):
     pd.concat(preds).to_csv(out/"predictions.csv",index=False)
     pd.DataFrame(selections,columns=["seed","fraction","row","file"]).to_csv(out/"annotations.csv",index=False)
 
-if __name__=="__main__":experiment_mfpt(Path.cwd(),Path("resultats_mfpt"))
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("sortie", type=Path, help="Nouveau dossier de résultats")
+    experiment_mfpt(Path(__file__).resolve().parents[1], parser.parse_args().sortie)

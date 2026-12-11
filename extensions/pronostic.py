@@ -68,7 +68,7 @@ def vibr_stats(x,age):
     return np.column_stack([age,rms,peak,peak/np.maximum(rms,1e-9),kurtosis(a,axis=2)])
 
 def experiment_rul(root,out):
-    out.mkdir(parents=True,exist_ok=True)
+    out.mkdir(parents=True,exist_ok=False)
     m,x=load_domain(root,"xjtu")
     fm,fx=load_domain(root,"femto")
     folds=sorted(m.bearing.unique())
@@ -126,5 +126,8 @@ def experiment_rul(root,out):
     pd.DataFrame(members,columns=["domain","pli","graine","budget","row","bearing"]).to_csv(out/"annotations.csv.gz",index=False)
     pd.DataFrame(curves,columns=["pli","graine","step","loss"]).to_csv(out/"convergence.csv",index=False)
 
-if __name__=="__main__":
-    experiment_rul(Path.cwd(),Path("resultats_rul_brut"))
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("sortie", type=Path, help="Nouveau dossier de résultats")
+    experiment_rul(Path(__file__).resolve().parents[1], parser.parse_args().sortie)

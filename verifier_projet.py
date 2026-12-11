@@ -299,8 +299,11 @@ def main():
     report=audit(args.racine,args.resultats,args.mat_dir)
     from extensions.verification import verify_extensions
     report["experiences_externes"]=verify_extensions(args.racine)
+    from extensions.controle_reprise import verify, verify_rul_checkpoints
+    report["experiences_reprise"] = verify(args.racine)
     if args.modeles:
         report['checkpoint_verification']=verify_checkpoints(args.racine,args.resultats)
+        report['checkpoints_rul_complets']=verify_rul_checkpoints(args.racine)
     if args.rapport:
         args.rapport.parent.mkdir(parents=True,exist_ok=True)
         args.rapport.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
