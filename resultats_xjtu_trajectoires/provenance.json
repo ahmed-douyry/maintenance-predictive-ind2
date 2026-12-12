@@ -1,0 +1,35 @@
+{
+  "base_git": "c9ca65c89d0029426e4f4f36c7470e34c35488a4",
+  "commande": "python -m extensions.xjtu_complet trajectoires donnees_xjtu_completes resultats_xjtu_trajectoires",
+  "python": "3.10.22",
+  "architecture": "arm64",
+  "os": "Darwin",
+  "bibliotheques": {
+    "torch": "2.9.0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3",
+    "joblib": "1.5.2",
+    "matplotlib": "3.10.7"
+  },
+  "fichiers_entree_sha256": {
+    "signaux.npz": "a0224009f7c64efee9427da7caf1348e0b810696033f1c1f777fe559a748e0c0",
+    "acquisitions.csv": "33b112486f21c1bdf3ae44a7100a288939adedecfd934a5f9aa59101883341a9"
+  },
+  "graines": [
+    17,
+    42,
+    2026
+  ],
+  "budgets_en_roulements": [
+    1,
+    3,
+    6,
+    9
+  ],
+  "plis": 5,
+  "pas_preentrainement": 100,
+  "pas_supervises_CNN": 100,
+  "axe_evaluation": "acquisition hors train, cinq plis réunis pour chaque méthode, budget et graine"
+}

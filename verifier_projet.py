@@ -304,6 +304,7 @@ def main():
     if args.modeles:
         report['checkpoint_verification']=verify_checkpoints(args.racine,args.resultats)
         report['checkpoints_rul_complets']=verify_rul_checkpoints(args.racine)
+        report['checkpoints_rul_trajectoires']=verify_rul_checkpoints(args.racine, par_roulement=True)
     if args.rapport:
         args.rapport.parent.mkdir(parents=True,exist_ok=True)
         args.rapport.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')

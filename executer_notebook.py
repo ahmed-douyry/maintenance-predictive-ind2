@@ -68,6 +68,7 @@ def compare_transfer_results(reference, reproduced):
     for folder, keys, target in [
             ("resultats_transfert_reprise/comparaison", ["domain","method","seed","fraction","row"], "pred"),
             ("resultats_cwru_acquisitions", ["method","seed","domain","fraction","window_id"], "pred"),
+            ("resultats_xjtu_trajectoires", ["methode","budget","graine","bearing","age_min"], "prediction_min"),
             ("resultats_xjtu_complets", ["methode","budget","graine","bearing","age_min"], "prediction_min")]:
         a = pd.read_csv(reference/folder/"predictions.csv.gz").set_index(keys).sort_index()
         b = pd.read_csv(reproduced/folder/"predictions.csv.gz").set_index(keys).sort_index()
@@ -103,7 +104,7 @@ def main():
         raise SystemExit('La sortie ne doit pas être un parent du dépôt.')
     for protected in ['csv', 'sorties_experience', 'presentation', '.git', 'tests', 'verification',
                       'donnees_transfert', 'donnees_xjtu_completes', 'resultats_cwru_acquisitions',
-                      'resultats_xjtu_complets', 'resultats_mfpt', 'sorties_rul', 'resultats_rul_brut']:
+                      'resultats_xjtu_complets', 'resultats_xjtu_trajectoires', 'resultats_transfert_reprise', 'resultats_mfpt', 'sorties_rul', 'resultats_rul_brut']:
         if output.is_relative_to(root/protected):
             raise SystemExit(f'La sortie ne doit pas se trouver dans {protected}/. Utiliser reproductions/ ou un dossier extérieur.')
     output.mkdir(parents=True, exist_ok=True)
@@ -117,7 +118,8 @@ def main():
     else:
         for folder, names in [('resultats_cwru_acquisitions', ['scores.csv', 'performance.png']),
                               ('resultats_transfert_reprise/comparaison', ['scores.csv']),
-                              ('resultats_xjtu_complets', ['scores.csv','performance.png'])]:
+                              ('resultats_xjtu_complets', ['scores.csv','performance.png']),
+                              ('resultats_xjtu_trajectoires', ['scores.csv','performance.png'])]:
             (output/folder).mkdir(parents=True)
             for name in names:
                 shutil.copy2(root/folder/name, output/folder/name)

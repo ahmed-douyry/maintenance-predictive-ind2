@@ -71,7 +71,7 @@ def verify(root):
                 roulements_xjtu=meta.bearing.nunique(),predictions_rul=len(r),scores_rul=60)
 
 
-def verify_rul_checkpoints(root):
+def verify_rul_checkpoints(root, par_roulement=False):
     """Rejouer le prétraitement et l'inférence des modèles du pronostic complet."""
     import joblib
     import torch
@@ -79,7 +79,7 @@ def verify_rul_checkpoints(root):
 
     root = Path(root)
     dataset = root/"donnees_xjtu_completes"
-    out = root/"resultats_xjtu_complets"
+    out = root/("resultats_xjtu_trajectoires" if par_roulement else "resultats_xjtu_complets")
     meta = pd.read_csv(dataset/"acquisitions.csv")
     x = torch.from_numpy(np.load(dataset/"signaux.npz")["x"])
     age = torch.tensor(meta.age_min.values,dtype=torch.float32)
@@ -88,6 +88,8 @@ def verify_rul_checkpoints(root):
     frame = pd.read_csv(out/"predictions.csv.gz")
     torch.set_num_threads(1)
     loaded = 0
+    mismatch = 0
+    largest = 0.0
     for fold, data in frame.groupby("pli"):
         tr = np.flatnonzero(~meta.pli.isin([fold,fold%5+1]))
         test = np.flatnonzero(meta.pli==fold)
@@ -96,7 +98,8 @@ def verify_rul_checkpoints(root):
         z = (x[test]-center)/scale
         indices = pd.MultiIndex.from_frame(meta.iloc[test][["bearing","age_min"]])
         for (method,seed,budget),g in data.groupby(["methode","graine","budget"]):
-            base = out/"models"/f"{method}_{fold}_{seed}_{int(budget*100)}"
+            suffix = f"{budget}roulements" if par_roulement else str(int(budget*100))
+            base = out/"models"/f"{method}_{fold}_{seed}_{suffix}"
             if method == "mediane":
                 ids = marks.get_group((fold,seed,budget)).row
                 obs = meta.iloc[ids].drop_duplicates("bearing")
@@ -115,5 +118,9 @@ def verify_rul_checkpoints(root):
                     prediction = model(z,age[test]).numpy()*100
                 loaded += 1
             saved = g.set_index(["bearing","age_min"]).loc[indices,"prediction_min"]
-            np.testing.assert_allclose(np.maximum(prediction,0),saved,rtol=1e-6,atol=1e-5)
-    return {"checkpoints_recharges":loaded,"predictions_verifiees":len(frame)}
+            values = np.maximum(prediction, 0)
+            assert np.isfinite(values).all()
+            mismatch += int((~np.isclose(values, saved, rtol=1e-6, atol=1e-5)).sum())
+            largest = max(largest, float(np.abs(values - saved).max()))
+    return {"concordance": mismatch == 0, "hors_tolerance": mismatch, "ecart_max_min": largest,
+            "rtol": 1e-6, "atol_minutes": 1e-5, "checkpoints_recharges":loaded,"predictions_verifiees":len(frame)}

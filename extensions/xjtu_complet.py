@@ -54,7 +54,7 @@ def prepare(archive, output):
 
 
 
-def figures_completes(scores, predictions, out):
+def figures_completes(scores, predictions, out, par_roulement=False):
     import matplotlib.pyplot as plt
 
     labels = {"gb":"Gradient boosting", "mediane":"Médiane", "scratch":"CNN de zéro",
@@ -63,10 +63,11 @@ def figures_completes(scores, predictions, out):
     for method, g in scores.groupby("methode"):
         for ax,metric in zip(axes,["RMSE","log10_NASA"]):
             points = g.groupby("budget")[metric].agg(["mean","std"])
-            ax.errorbar(points.index*100, points["mean"], yerr=points["std"],
+            ax.errorbar(points.index * (1 if par_roulement else 100), points["mean"], yerr=points["std"],
                         marker="o", capsize=3, label=labels[method])
-            ax.set(xscale="log", xlabel="Acquisitions annotées (%)",xticks=[1,5,20,100],
-                   xticklabels=["1","5","20","100"])
+            ticks = [1,3,6,9] if par_roulement else [1,5,20,100]
+            ax.set(xscale="linear" if par_roulement else "log", xticks=ticks,
+                   xticklabels=ticks, xlabel="Roulements annotés" if par_roulement else "Acquisitions annotées (%)")
     axes[0].set_ylabel("RMSE (min)")
     axes[1].set_ylabel("log₁₀ du score NASA total")
     axes[0].legend(fontsize=8)
@@ -74,7 +75,8 @@ def figures_completes(scores, predictions, out):
     fig.savefig(out/"performance.png",dpi=180)
     plt.close(fig)
 
-    sample = predictions.query("graine == 17 and budget == 0.05 and methode == 'ssl_ajuste'")
+    selected = 3 if par_roulement else 0.05
+    sample = predictions.query("graine == 17 and budget == @selected and methode == 'ssl_ajuste'")
     fig, axes = plt.subplots(3,5,figsize=(13,7),constrained_layout=True)
     for ax,(bearing,g) in zip(axes.flat,sample.groupby("bearing")):
         ax.plot(g.age_min,g.rul_min,label="Observée",color="#273746")
@@ -83,11 +85,26 @@ def figures_completes(scores, predictions, out):
     axes[0,0].legend(fontsize=7)
     fig.supxlabel("Âge depuis le début de la trajectoire (min)")
     fig.supylabel("RUL (min), échelles propres à chaque roulement")
-    fig.suptitle("SSL ajusté · 5 % des acquisitions annotées · graine 17")
+    unit = "3 roulements annotés" if par_roulement else "5 % des acquisitions annotées"
+    fig.suptitle(f"SSL ajusté · {unit} · graine 17")
     fig.savefig(out/"trajectoires.png",dpi=180)
     plt.close(fig)
 
-def experience(data, out):
+def budgets_roulements(meta, train, seed):
+    """Tirages imbriqués équilibrés par régime, à partir des identités de train."""
+    rng = np.random.default_rng(seed)
+    pool = meta.iloc[train]
+    regimes = rng.permutation(sorted(pool.regime.unique()))
+    columns = [rng.permutation(sorted(pool.loc[pool.regime == r, "bearing"].unique()))
+               for r in regimes]
+    order = np.stack(columns, axis=1).ravel()
+    if len(order) != 9 or len(regimes) != 3 or len(set(order)) != 9:
+        raise ValueError("Neuf roulements de train répartis sur trois régimes sont attendus")
+    for count in (1, 3, 6, 9):
+        yield count, train[pool.bearing.isin(order[:count]).to_numpy()]
+
+
+def experience(data, out, par_roulement=False):
     meta = pd.read_csv(data / "acquisitions.csv")
     x = torch.from_numpy(np.load(data / "signaux.npz")["x"])
     if x.shape != (len(meta),2,1024) or meta.bearing.nunique() != 15:
@@ -114,10 +131,12 @@ def experience(data, out):
             torch.save(dict(state=encoder.state_dict(),mean=center,scale=scale),
                        models / f"encodeur_{fold}_{seed}.pt")
             order = np.random.default_rng(seed).permutation(tr)
-            for fraction in BUDGETS:
-                ids = order[:int(np.ceil(fraction*len(order)))]
+            selections = (budgets_roulements(meta, tr, seed) if par_roulement else
+                          ((f, order[:int(np.ceil(f * len(order)))]) for f in BUDGETS))
+            for fraction, ids in selections:
                 annotations.extend((fold,seed,fraction,i,meta.bearing[i]) for i in ids)
-                stem = f"{fold}_{seed}_{int(fraction*100)}"
+                suffix = f"{fraction}roulements" if par_roulement else str(int(fraction * 100))
+                stem = f"{fold}_{seed}_{suffix}"
                 unique = meta.iloc[ids].drop_duplicates("bearing")
                 median = float(np.median(unique.age_min+unique.rul_min))
                 gb = GradientBoostingRegressor(n_estimators=60,max_depth=2,random_state=seed)
@@ -143,7 +162,7 @@ def experience(data, out):
     group_rul(pred,keys+["bearing"]).to_csv(out / "scores_par_roulement.csv",index=False)
     scores.groupby(keys[:2])[["RMSE","MAE","R2","NASA","NASA_moyen","log10_NASA"]].agg(
         ["mean","std"]).to_csv(out / "synthese.csv")
-    figures_completes(scores,pred,out)
+    figures_completes(scores,pred,out,par_roulement)
     marks = pd.DataFrame(annotations,columns=["pli","graine","budget","row","bearing"])
     marks.to_csv(out / "annotations.csv.gz",index=False)
     marks.groupby(["pli","graine","budget"]).agg(acquisitions=("row","size"),
@@ -153,8 +172,11 @@ def experience(data, out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["preparer","entrainer"])
+    parser.add_argument("action", choices=["preparer","entrainer","trajectoires"])
     parser.add_argument("entree",type=Path)
     parser.add_argument("sortie",type=Path)
     args = parser.parse_args()
-    (prepare if args.action == "preparer" else experience)(args.entree,args.sortie)
+    if args.action == "preparer":
+        prepare(args.entree, args.sortie)
+    else:
+        experience(args.entree, args.sortie, par_roulement=args.action == "trajectoires")
