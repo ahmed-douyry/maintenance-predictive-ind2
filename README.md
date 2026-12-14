@@ -11,6 +11,27 @@ Ce **notebook Jupyter autonome** étudie le diagnostic vibratoire avec peu d’�
 
 Pour recalculer les nouveaux entraînements depuis le notebook, activer `REENTRAINER_TRANSFERT = True`. Les scripts équivalents sont dans `extensions/`. Les versions déjà épinglées couvrent toutes les nouvelles expériences.
 
+## Reprise sur acquisitions et roulements indépendants
+
+Le diagnostic complémentaire affecte les fichiers entiers à l’apprentissage (0 HP), à la validation (1 HP) et aux deux tests (2 et 3 HP). Les cinq méthodes sont comparées sur cinq graines. Le pronostic complémentaire utilise les signaux bruts des quinze roulements XJTU-SY, avec neuf roulements au train, trois réservés à la validation et trois au test dans chaque pli. Le contrôle MFPT ajoute un CNN appris depuis zéro avec uniquement les annotations cibles.
+
+| Comparaison | Données et sorties |
+|---|---|
+| Diagnostic à acquisitions disjointes | [Budgets](resultats_cwru_acquisitions/label_budgets.csv) · [Résultats par graine](resultats_cwru_acquisitions/scores.csv) · [Courbes](resultats_cwru_acquisitions/performance.png) |
+| Pronostic sur trois régimes | [Acquisitions et empreintes](donnees_xjtu_completes/acquisitions.csv) · [Scores](resultats_xjtu_complets/scores.csv) · [Par roulement](resultats_xjtu_complets/scores_par_roulement.csv) · [Trajectoires](resultats_xjtu_complets/trajectoires.png) |
+| Contrôle cible MFPT | [Scores avec CNN appris sur MFPT seul](resultats_transfert_reprise/comparaison/scores.csv) · [Concordance des réexécutions](resultats_transfert_reprise/comparaison_environnements.csv) |
+
+Les nouvelles expériences utilisent Python 3.10.14 et les versions indiquées dans `requirements.reprise.txt`. Le verrou historique reste associé aux checkpoints historiques. Pour reproduire les ajouts en CPU dans de nouveaux dossiers depuis la racine du dépôt :
+
+```bash
+python -m pip install -r requirements.reprise.txt
+python -m extensions.acquisitions reproductions/cwru_groupes
+python -m extensions.xjtu_complet entrainer donnees_xjtu_completes reproductions/xjtu_15_brut
+python -m extensions.mfpt_cible reproductions/mfpt_cible
+```
+
+Pour reconstruire les fenêtres à partir des originaux, télécharger les six volumes RAR, vérifier leurs empreintes depuis le répertoire des volumes avec `sha256sum -c /chemin/du/depot/verification/xjtu_volumes.sha256`, puis extraire le premier volume avec `unrar x XJTU-SY_Bearing_Datasets.part01.rar`. Depuis le dépôt, exécuter `python -m extensions.xjtu_complet preparer /chemin/XJTU-SY_Bearing_Datasets reproductions/fenetres_xjtu`. [Distribution des auteurs](https://github.com/WangBiaoXJTU/xjtu-sy-bearing-datasets) · [Volumes bruts](https://drive.google.com/drive/folders/1ueg67JZcIoAM6KiOz1a4XDkh6lh2Y8Ii)
+
 ## Contenu
 
 | Élément | Rôle |
@@ -22,7 +43,7 @@ Pour recalculer les nouveaux entraînements depuis le notebook, activer `REENTRA
 | `csv/fichiers_origine.csv` | URL officielles, fréquences et SHA-256 des 40 fichiers CWRU sélectionnés |
 | `csv/dictionnaire_colonnes.csv` | Signification des colonnes et unités |
 | `sorties_experience/` | Scores, prédictions, figures, historiques et checkpoints de l’exécution validée |
-| `bibliographie.csv` et `references.bib` | 22 références, niveau de consultation et export BibTeX |
+| `bibliographie.csv` et `references.bib` | 23 références, niveau de consultation et export BibTeX |
 | `docs/protocole_experimental.md` | Protocole scientifique, réglages et limites |
 | `requirements.txt` | Versions des bibliothèques principales |
 | `requirements.lock.txt` | Environnement complet installé et vérifié pour cette livraison |
@@ -130,10 +151,12 @@ La section sur les indicateurs XJTU-SY s’exécute indépendamment du diagnosti
 
 La [présentation finale](presentation/README.md) contient 15 diapositives en 16:9, le PowerPoint modifiable, le PDF et les notes pour 12 minutes. Les sources des images distinguent les photos réelles, les illustrations et les activations calculées.
 
-Cette livraison finalise **le code, les résultats et la présentation**. L’article Word/PDF est exclu de cette mise à jour à la demande des auteurs ; il reste nécessaire pour la remise complète du module. Les transferts exécutés couvrent CWRU vers MFPT et XJTU-SY vers PRONOSTIA. La répartition réelle des contributions doit être renseignée par les membres du groupe.
+Le notebook et la présentation couvrent également le contrôle par acquisition et le pronostic brut sur les trois régimes. L’article Word/PDF est exclu de cette mise à jour à la demande des auteurs ; il reste nécessaire pour la remise complète du module. Les transferts exécutés couvrent CWRU vers MFPT et XJTU-SY vers PRONOSTIA. La répartition réelle des contributions doit être renseignée par les membres du groupe.
 
-Les 22 références sont une bibliographie préparatoire, majoritairement de 2024 à 2026. Les niveaux de consultation sont conservés dans le CSV : aucune lecture intégrale supplémentaire ne doit être déduite d’un contrôle technique des liens.
+Les 23 références sont une bibliographie préparatoire, majoritairement de 2024 à 2026. Les niveaux de consultation sont conservés dans le CSV : aucune lecture intégrale supplémentaire ne doit être déduite d’un contrôle technique des liens.
 
 Assistance IA utilisée pour la préparation du code, la structuration du notebook, l’aide à l’analyse, la présentation et les vérifications techniques ; les auteurs restent responsables de vérifier et comprendre le contenu. Les références les plus proches doivent être lues intégralement avant l’article.
 
 Les chemins affichés dans les sorties du notebook ont été rendus relatifs lors de la préparation du dépôt ; les calculs, scores et poids sont inchangés.
+
+[Reprendre le projet dans un autre compte après un git pull](docs/reprise.md)

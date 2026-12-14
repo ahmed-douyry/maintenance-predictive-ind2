@@ -62,9 +62,24 @@ def compare_transfer_results(reference, reproduced):
             raise ValueError(f"Observations différentes pour {folder}")
         np.testing.assert_allclose(pairs[truth + "_x"], pairs[truth + "_y"], rtol=0, atol=1e-12)
         error = float((pairs[prediction + "_x"] - pairs[prediction + "_y"]).abs().max())
-        if not np.isfinite(error) or error > tolerance:
+        if not np.isfinite(error):
             raise ValueError(f"{folder} : écart de prédiction {error}")
-        checks[folder] = {"predictions": len(pairs), "max_difference": error}
+        checks[folder] = {"predictions": len(pairs), "max_difference": error, "match_reference": error <= tolerance}
+    for folder, keys, target in [
+            ("resultats_transfert_reprise/comparaison", ["domain","method","seed","fraction","row"], "pred"),
+            ("resultats_cwru_acquisitions", ["method","seed","domain","fraction","window_id"], "pred"),
+            ("resultats_xjtu_complets", ["methode","budget","graine","bearing","age_min"], "prediction_min")]:
+        a = pd.read_csv(reference/folder/"predictions.csv.gz").set_index(keys).sort_index()
+        b = pd.read_csv(reproduced/folder/"predictions.csv.gz").set_index(keys).sort_index()
+        if not a.index.is_unique or not a.index.equals(b.index):
+            raise ValueError(f"Identifiants différents pour {folder}")
+        truth = "true" if target == "pred" else "rul_min"
+        np.testing.assert_allclose(a[truth], b[truth], rtol=0, atol=1e-12)
+        error = float((a[target]-b[target]).abs().max())
+        if not np.isfinite(error) or b[target].isna().any():
+            raise ValueError(f"Prédiction non finie dans {folder}")
+        checks[folder] = {"predictions": len(a), "max_difference": error,
+                          "match_reference": error <= (0 if target=="pred" else 1e-4)}
     return checks
 
 
@@ -86,7 +101,9 @@ def main():
     # Reject an ancestor of the source, too: copying into it would mix the delivery and audit.
     if root.is_relative_to(output):
         raise SystemExit('La sortie ne doit pas être un parent du dépôt.')
-    for protected in ['csv', 'sorties_experience', 'presentation', '.git', 'tests', 'verification']:
+    for protected in ['csv', 'sorties_experience', 'presentation', '.git', 'tests', 'verification',
+                      'donnees_transfert', 'donnees_xjtu_completes', 'resultats_cwru_acquisitions',
+                      'resultats_xjtu_complets', 'resultats_mfpt', 'sorties_rul', 'resultats_rul_brut']:
         if output.is_relative_to(root/protected):
             raise SystemExit(f'La sortie ne doit pas se trouver dans {protected}/. Utiliser reproductions/ ou un dossier extérieur.')
     output.mkdir(parents=True, exist_ok=True)
@@ -95,6 +112,15 @@ def main():
         shutil.copytree(root/'sorties_experience', output/'sorties_experience')
     for name in ["donnees_transfert","sorties_rul","resultats_rul_brut","resultats_mfpt"]:
         shutil.copytree(root/name,output/name)
+    if args.reentrainer:
+        shutil.copytree(root/'donnees_xjtu_completes', output/'donnees_xjtu_completes')
+    else:
+        for folder, names in [('resultats_cwru_acquisitions', ['scores.csv', 'performance.png']),
+                              ('resultats_transfert_reprise/comparaison', ['scores.csv']),
+                              ('resultats_xjtu_complets', ['scores.csv','performance.png'])]:
+            (output/folder).mkdir(parents=True)
+            for name in names:
+                shutil.copy2(root/folder/name, output/folder/name)
     source = root/'Maintenance_predictive_IND2_complet.ipynb'
     notebook = nbformat.read(source, as_version=4)
     training_switches = 0
@@ -148,6 +174,9 @@ def main():
         if len(transfer_runs) != 1:
             raise ValueError("Le réentraînement doit produire une expérience de transfert.")
         report["comparison_transfers"] = compare_transfer_results(root,transfer_runs[0])
+        if not (report['comparison_to_supplied_results']['scientific_results_match_reference']
+                and all(check['match_reference'] for check in report['comparison_transfers'].values())):
+            report['status'] = 'executed_with_differences'
     (output/'execution.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n')
     print(json.dumps(report, ensure_ascii=False, indent=2), flush=True)
 
