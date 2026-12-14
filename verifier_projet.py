@@ -297,6 +297,8 @@ def main():
     parser.add_argument('--modeles',action='store_true',help='Recharger les 60 checkpoints et recalculer les 164 880 prédictions (plus long).')
     args=parser.parse_args()
     report=audit(args.racine,args.resultats,args.mat_dir)
+    from extensions.verification import verify_extensions
+    report["experiences_externes"]=verify_extensions(args.racine)
     if args.modeles:
         report['checkpoint_verification']=verify_checkpoints(args.racine,args.resultats)
     if args.rapport:

@@ -2,6 +2,10 @@
 
 Cette vérification porte sur le **code, les données, les résultats et la présentation**. L’article scientifique Word/PDF est hors du périmètre demandé pour cette mise à jour.
 
+## Vérification des extensions
+
+Les rapports datés de novembre concernent le volet historique CWRU. Les contrôles de décembre couvrent les 45 cellules du notebook étendu, les trois jeux externes, les partitions, les scores RUL et le rechargement des checkpoints de régression. Les tests incluent les RUL officielles des trajectoires tronquées, le signe du score NASA et sa stabilité numérique.
+
 ## Preuves conservées
 
 | Fichier | Ce qu’il établit |
@@ -34,9 +38,18 @@ Les fichiers MATLAB ne sont pas nécessaires à la relecture ou à l’apprentis
 Le contrôle technique ne remplace pas les éléments suivants :
 
 - l’article scientifique Word/PDF, volontairement exclu de cette livraison ;
-- la décision de l’enseignant sur le périmètre scientifique : le catalogue mentionne un transfert inter-machine, tandis que l’expérience actuelle porte sur un changement de charge d’un même banc ;
+- la discussion du périmètre de généralisation à partir des deux paires de bancs évaluées ;
 - la lecture intégrale des travaux les plus proches, non attestée par un simple contrôle des liens ;
 - la déclaration par les membres de leurs contributions réelles et la préparation individuelle à la soutenance ;
 - l’accès de l’enseignant au dépôt privé et, si nécessaire, au document Canva.
 
 L’authentification Google Drive dans Colab, une exécution sous Windows et l’export natif Canva ne sont pas annoncés comme vérifiés. L’environnement de référence et les fichiers livrés sont documentés précisément.
+
+### Rapports de décembre
+
+- [Exécution des 45 cellules](relecture_extensions.json)
+- [Tests de partition et de métriques](tests_extensions.txt)
+- [Vérification des sources supplémentaires](sources_extensions.json)
+- [Reproduction des prédictions après réentraînement des extensions](reproduction_transferts.json)
+
+Le mode lecture réajuste les deux baselines historiques XJTU-SY. Le réentraînement des modèles CWRU et des transferts dispose de paramètres distincts dans le notebook.

@@ -1,13 +1,11 @@
 {
   "status": "passed",
-  "python_cells": 35,
-  "notebook_cells": 68,
-  "embedded_figures": 6,
+  "python_cells": 45,
+  "notebook_cells": 87,
+  "embedded_figures": 11,
   "isolated_from_project": true,
-  "default_mode": "read_supplied_results",
-  "retraining_verified": true,
-  "retrained_models": 60,
-  "ssl_encoders": 6,
-  "scientific_results_match_reference": true,
-  "details": "verification/reproduction_complete.json"
+  "default_mode": "relecture CWRU et transferts, réajustement des baselines tabulaires historiques",
+  "audit_notebook": "verification/relecture_extensions.json",
+  "reproduction_cwru": "verification/reproduction_complete.json",
+  "reproduction_experiences_externes": "verification/reproduction_transferts.json"
 }

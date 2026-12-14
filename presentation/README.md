@@ -6,11 +6,11 @@ Auteurs : **Ahmed Douyry, Imane Mekkaoui et Yazid Essoktani**. Master SDIA, ENSE
 - [Présentation PDF](SDIA2026_IND-2_Douyry_Mekkaoui_Essoktani_presentation.pdf)
 - [Discours, questions probables et références détaillées](IND-2_notes_orales.pdf)
 - [Aperçu](apercu.png)
-- [Version Canva modifiable](https://www.canva.com/design/DAHcJghkJcM/edit)
+- [Version Canva historique du volet CWRU](https://www.canva.com/design/DAHcJghkJcM/edit)
 
 Les 15 diapositives sont au format 16:9. Les durées indiquées totalisent 12 minutes ; les réponses aux questions sont séparées du discours. Les notes sont intégrées aux 15 diapositives du PowerPoint et conservées dans le PDF complémentaire.
 
-Les nombres proviennent de `sorties_experience/`. Le résultat principal reste conditionnel : à 5 % sur la charge 3, SSL ajusté moins CNN = **+2,35 ± 2,91 points**, sans supériorité générale sur la baseline spectrale. Les barres représentent des écarts-types entre trois graines.
+Les nombres proviennent de `sorties_experience/` et `analyse_scientifique/`. Les diapositives 14 et 15 intègrent le diagnostic sur MFPT et les résultats de pronostic XJTU-SY et PRONOSTIA. Le résultat principal reste conditionnel : à 5 % sur la charge 3, SSL ajusté moins CNN = **+2,35 ± 2,91 points**, sans supériorité générale sur la baseline spectrale. Les barres représentent des écarts-types entre trois graines.
 
 ## Sources des visuels
 

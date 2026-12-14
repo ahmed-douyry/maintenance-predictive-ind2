@@ -1,0 +1,10 @@
+{
+  "resultats_rul_brut": {
+    "predictions": 37785,
+    "max_difference": 0.0
+  },
+  "resultats_mfpt": {
+    "predictions": 19971,
+    "max_difference": 0.0
+  }
+}

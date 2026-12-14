@@ -43,6 +43,31 @@ def compare_results(reference, reproduced):
             'timings_compared':False}
 
 
+def compare_transfer_results(reference, reproduced):
+    """Comparer chaque identifiant, cible et prédiction des deux transferts."""
+    import numpy as np
+    import pandas as pd
+    checks = {}
+    for folder, file, keys, truth, prediction, tolerance in [
+        ("resultats_rul_brut", "predictions.csv.gz",
+         ["domain", "pli", "graine", "budget", "methode", "bearing", "age_min"],
+         "rul_min", "prediction_min", 1e-4),
+        ("resultats_mfpt", "predictions.csv",
+         ["domain", "method", "seed", "fraction", "row"], "true", "pred", 0),
+    ]:
+        left = pd.read_csv(reference / folder / file)
+        right = pd.read_csv(reproduced / folder / file)
+        pairs = left.merge(right, on=keys, how="outer", validate="one_to_one", indicator=True)
+        if not (pairs._merge == "both").all():
+            raise ValueError(f"Observations différentes pour {folder}")
+        np.testing.assert_allclose(pairs[truth + "_x"], pairs[truth + "_y"], rtol=0, atol=1e-12)
+        error = float((pairs[prediction + "_x"] - pairs[prediction + "_y"]).abs().max())
+        if not np.isfinite(error) or error > tolerance:
+            raise ValueError(f"{folder} : écart de prédiction {error}")
+        checks[folder] = {"predictions": len(pairs), "max_difference": error}
+    return checks
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--reentrainer', action='store_true', help='Réapprendre les 60 modèles et les six encodeurs. Par défaut : relire les résultats fournis.')
@@ -68,6 +93,8 @@ def main():
     shutil.copytree(root/'csv', output/'csv')
     if not args.reentrainer:
         shutil.copytree(root/'sorties_experience', output/'sorties_experience')
+    for name in ["donnees_transfert","sorties_rul","resultats_rul_brut","resultats_mfpt"]:
+        shutil.copytree(root/name,output/name)
     source = root/'Maintenance_predictive_IND2_complet.ipynb'
     notebook = nbformat.read(source, as_version=4)
     training_switches = 0
@@ -75,6 +102,7 @@ def main():
         if cell.cell_type != 'code':
             continue
         cell.source, count = re.subn(r'^REENTRAINER\s*=\s*(True|False)\s*$', f'REENTRAINER = {args.reentrainer}', cell.source, flags=re.MULTILINE)
+        cell.source = re.sub(r'^REENTRAINER_TRANSFERT = (True|False)$', f'REENTRAINER_TRANSFERT = {args.reentrainer}', cell.source, flags=re.MULTILINE)
         training_switches += count
         cell.source = re.sub(r'^UTILISER_GOOGLE_DRIVE\s*=\s*(True|False)\s*$', 'UTILISER_GOOGLE_DRIVE = False', cell.source, flags=re.MULTILINE)
         cell.outputs = []
@@ -113,9 +141,13 @@ def main():
               'python':sys.version.split()[0], 'elapsed_seconds':time.perf_counter()-started,
               'notebook_source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
               'code_cells':code_total,'executed_cells':executed,'embedded_png_figures':figures,'isolated':True,
-              'new_training':args.reentrainer,'original_results_overwritten':False}
+              'retrained_cwru_and_transfers':args.reentrainer,'refit_historical_rul_baselines':True,'original_results_overwritten':False}
     if args.reentrainer:
         report['comparison_to_supplied_results']=compare_results(root/'sorties_experience',output/'sorties_experience')
+        transfer_runs = list(output.glob("transfert_reproduction_*"))
+        if len(transfer_runs) != 1:
+            raise ValueError("Le réentraînement doit produire une expérience de transfert.")
+        report["comparison_transfers"] = compare_transfer_results(root,transfer_runs[0])
     (output/'execution.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n')
     print(json.dumps(report, ensure_ascii=False, indent=2), flush=True)
 

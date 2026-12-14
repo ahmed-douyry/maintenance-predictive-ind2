@@ -1,0 +1,43 @@
+{
+  "xjtu_publication": {
+    "title": "A Hybrid Prognostics Approach for Estimating Remaining Useful Life of Rolling Element Bearings",
+    "doi": "10.1109/tr.2018.2882682",
+    "authors": [
+      [
+        "Biao",
+        "Wang"
+      ],
+      [
+        "Yaguo",
+        "Lei"
+      ],
+      [
+        "Naipeng",
+        "Li"
+      ],
+      [
+        "Ningbo",
+        "Li"
+      ]
+    ]
+  },
+  "pronostia_publication": {
+    "title_s": [
+      "PRONOSTIA : An experimental platform for bearings accelerated degradation tests."
+    ],
+    "authFullName_s": [
+      "Patrick Nectoux",
+      "Rafael Gouriveau",
+      "Kamal Medjaher",
+      "Emmanuel Ramasso",
+      "Brigitte Chebel-Morello",
+      "Noureddine Zerhouni",
+      "Christophe Varnier"
+    ]
+  },
+  "phm2012_truth": "Table 3, IEEEPHM2012-Challenge-Details.pdf, page 8",
+  "challenge_pdf_sha256": "13bd43eb2dc4c8455e36584094552ccbd8101b9a0b99bd10ca82103453585ba5",
+  "xjtu_archive_origin": "https://drive.google.com/drive/folders/1ueg67JZcIoAM6KiOz1a4XDkh6lh2Y8Ii",
+  "xjtu_part01_file_id": "1ATvZuD6j3bPxhyR07Zm-PURmOC4b4uRn",
+  "xjtu_sha256": "c500657353f089a4ab50212ff4ddfc7b982729e92e2b127440c8ad881d80b968"
+}

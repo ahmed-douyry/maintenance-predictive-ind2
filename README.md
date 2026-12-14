@@ -3,22 +3,26 @@
 **Ahmed Douyry · Imane Mekkaoui · Yazid Essoktani**
 Master SDIA · ENSET Mohammedia · Intelligence artificielle avancée · 2026-2027
 
-Un **notebook Jupyter autonome** pour étudier si le pré-entraînement auto-supervisé améliore le diagnostic vibratoire lorsque les étiquettes sont rares, et si ce gain subsiste sous changement de charge moteur.
+Ce **notebook Jupyter autonome** étudie le diagnostic vibratoire avec peu d’étiquettes sous changement de charge ou de banc. Il compare aussi les prédictions de durée de vie restante sur XJTU-SY et PRONOSTIA.
+
+**[Résultats, preuves et statut des exigences](docs/resultats_et_exigences.md)** · [Protocole](docs/protocole_experimental.md) · [Scores RUL](analyse_scientifique/rul_scores.csv) · [Écart inter-machine](analyse_scientifique/ecart_inter_machine.csv)
 
 **Ouvrir : [Maintenance_predictive_IND2_complet.ipynb](Maintenance_predictive_IND2_complet.ipynb).** Toutes les explications, les fonctions et les étapes d’apprentissage sont dans ses cellules. Aucun script Python extérieur n’est nécessaire.
+
+Pour recalculer les nouveaux entraînements depuis le notebook, activer `REENTRAINER_TRANSFERT = True`. Les scripts équivalents sont dans `extensions/`. Les versions déjà épinglées couvrent toutes les nouvelles expériences.
 
 ## Contenu
 
 | Élément | Rôle |
 | --- | --- |
-| `Maintenance_predictive_IND2_complet.ipynb` | 68 cellules, dont 35 cellules Python exécutées : données, modèles, apprentissage, graphiques, erreurs et prédiction |
+| `Maintenance_predictive_IND2_complet.ipynb` | Notebook exécuté couvrant données, modèles, apprentissage, graphiques, erreurs et prédiction |
 | `csv/signaux_fenetres.csv` | 4 521 fenêtres réelles de 1 024 points, identifiées par `window_id` |
 | `csv/metadonnees_fenetres.csv` | Classes, charges, acquisitions d’origine et partitions |
 | `csv/caracteristiques_spectrales.csv` | 40 caractéristiques par fenêtre |
 | `csv/fichiers_origine.csv` | URL officielles, fréquences et SHA-256 des 40 fichiers CWRU sélectionnés |
 | `csv/dictionnaire_colonnes.csv` | Signification des colonnes et unités |
 | `sorties_experience/` | Scores, prédictions, figures, historiques et checkpoints de l’exécution validée |
-| `bibliographie.csv` et `references.bib` | 20 références préparatoires, niveau de consultation et export BibTeX |
+| `bibliographie.csv` et `references.bib` | 22 références, niveau de consultation et export BibTeX |
 | `docs/protocole_experimental.md` | Protocole scientifique, réglages et limites |
 | `requirements.txt` | Versions des bibliothèques principales |
 | `requirements.lock.txt` | Environnement complet installé et vérifié pour cette livraison |
@@ -54,10 +58,10 @@ python verifier_projet.py
 # Vérifier aussi les prédictions en rechargeant les 60 checkpoints
 python verifier_projet.py --modeles
 
-# Relire toutes les cellules, sans réentraîner les modèles fournis
+# Relire CWRU et les transferts ; la section GB historique XJTU-SY recalcule ses modèles
 python executer_notebook.py
 
-# Reproduction complète : 60 modèles aval et 6 pré-entraînements
+# Reproduction complète de CWRU et des expériences externes
 python executer_notebook.py --reentrainer --sortie reproductions/experience_complete
 ```
 
@@ -65,7 +69,7 @@ Le dossier de sortie doit être nouveau ou vide. Les résultats livrés ne sont 
 
 ## Ouvrir le notebook
 
-Ouvrir le notebook avec VS Code ou Jupyter, sélectionner cet environnement Python, puis **Exécuter tout**. Conserver `csv/` à côté du notebook. Les sorties enregistrées sont consultables immédiatement sur GitHub, sans installation.
+Ouvrir le notebook avec VS Code ou Jupyter, sélectionner cet environnement Python, puis **Exécuter tout**. Conserver tous les dossiers du dépôt à côté du notebook, notamment les données compactes et checkpoints. Les sorties enregistrées sont consultables immédiatement sur GitHub, sans installation.
 
 La cellule de configuration propose deux usages :
 
@@ -116,19 +120,19 @@ La différence appariée SSL − CNN vaut **+2,35 ± 2,91 points**. Le gain dép
 
 Source : [CWRU Bearing Data Center](https://engineering.case.edu/bearingdatacenter/download-data-file). Les fichiers officiels sont au format MATLAB ; les CSV de ce dépôt sont les exports préparés pour cette expérience. Le notebook explique aussi les alternatives PRONOSTIA/FEMTO, XJTU-SY et MFPT. Les données restent attribuées à leur source ; ce dépôt ne leur attribue aucune licence nouvelle.
 
-Cette étude porte sur le **diagnostic sous changement de charge d’un même banc**, avec possibles roulements communs entre charges. Elle ne démontre pas un transfert entre machines indépendantes. Les fenêtres restent corrélées au sein d’une acquisition, et leur nombre ne correspond pas au nombre de roulements indépendants.
+L’expérience CWRU historique porte sur le **diagnostic sous changement de charge d’un même banc**, avec possibles roulements communs entre charges. Elle ne démontre pas un transfert entre machines indépendantes. Les fenêtres restent corrélées au sein d’une acquisition, et leur nombre ne correspond pas au nombre de roulements indépendants.
 
 ## Pronostic XJTU-SY
 
-La dernière section du notebook s’exécute indépendamment du diagnostic CWRU. Le [CSV de vibrations](csv/xjtu_sy_vibrations.csv) réunit huit indicateurs par acquisition pour les 15 roulements XJTU-SY. Les données dérivées proviennent de [cette version du jeu de caractéristiques](https://github.com/stellumina/xjtu-sy-rul-benchmark/tree/b87d0be257fb78e8c0bd88f73a0ca0cb348263a9/data/features). Cinq plis réservent successivement chaque roulement au test. Les [scores](sorties_rul/scores.csv) donnent la RMSE en minutes et la somme des pénalités NASA par méthode, budget et graine. La présentation porte sur le volet CWRU. Le transfert d’un modèle entre les deux bancs reste à évaluer.
+La section sur les indicateurs XJTU-SY s’exécute indépendamment du diagnostic CWRU. Le [CSV de vibrations](csv/xjtu_sy_vibrations.csv) réunit huit indicateurs par acquisition pour les 15 roulements XJTU-SY. Les données dérivées proviennent de [cette version du jeu de caractéristiques](https://github.com/stellumina/xjtu-sy-rul-benchmark/tree/b87d0be257fb78e8c0bd88f73a0ca0cb348263a9/data/features). Cinq plis réservent successivement chaque roulement au test. Les [scores](sorties_rul/scores.csv) donnent la RMSE en minutes et la somme des pénalités NASA par méthode, budget et graine. Le pilote brut suivant mesure le transfert vers PRONOSTIA, avec les signaux, modèles et résultats dans `donnees_transfert/`, `resultats_rul_brut/` et `analyse_scientifique/`.
 
 ## Présentation et portée de la remise
 
 La [présentation finale](presentation/README.md) contient 15 diapositives en 16:9, le PowerPoint modifiable, le PDF et les notes pour 12 minutes. Les sources des images distinguent les photos réelles, les illustrations et les activations calculées.
 
-Cette livraison finalise **le code, les résultats et la présentation**. L’article Word/PDF est exclu de cette mise à jour à la demande des auteurs ; il reste nécessaire pour la remise complète du module. Le périmètre du catalogue mentionne le transfert inter-machine : le protocole actuel teste des charges différentes du même banc. L’acceptation de cette portée doit être confirmée avec l’enseignant. La répartition réelle des contributions doit être renseignée par les membres du groupe.
+Cette livraison finalise **le code, les résultats et la présentation**. L’article Word/PDF est exclu de cette mise à jour à la demande des auteurs ; il reste nécessaire pour la remise complète du module. Les transferts exécutés couvrent CWRU vers MFPT et XJTU-SY vers PRONOSTIA. La répartition réelle des contributions doit être renseignée par les membres du groupe.
 
-Les 20 références sont une bibliographie préparatoire, majoritairement de 2024 à 2026. Les niveaux de consultation sont conservés dans le CSV : aucune lecture intégrale supplémentaire ne doit être déduite d’un contrôle technique des liens.
+Les 22 références sont une bibliographie préparatoire, majoritairement de 2024 à 2026. Les niveaux de consultation sont conservés dans le CSV : aucune lecture intégrale supplémentaire ne doit être déduite d’un contrôle technique des liens.
 
 Assistance IA utilisée pour la préparation du code, la structuration du notebook, l’aide à l’analyse, la présentation et les vérifications techniques ; les auteurs restent responsables de vérifier et comprendre le contenu. Les références les plus proches doivent être lues intégralement avant l’article.
 
