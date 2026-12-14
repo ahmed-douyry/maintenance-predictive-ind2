@@ -118,7 +118,9 @@ Source : [CWRU Bearing Data Center](https://engineering.case.edu/bearingdatacent
 
 Cette étude porte sur le **diagnostic sous changement de charge d’un même banc**, avec possibles roulements communs entre charges. Elle ne démontre pas un transfert entre machines indépendantes. Les fenêtres restent corrélées au sein d’une acquisition, et leur nombre ne correspond pas au nombre de roulements indépendants.
 
-Les données sélectionnées ne constituent pas des trajectoires jusqu’à la panne : aucune durée de vie résiduelle ni score NASA n’est calculé. Une étude de pronostic nécessiterait un protocole distinct, par exemple sur PRONOSTIA ou XJTU-SY.
+## Pronostic XJTU-SY
+
+La dernière section du notebook s’exécute indépendamment du diagnostic CWRU. Le [CSV de vibrations](csv/xjtu_sy_vibrations.csv) réunit huit indicateurs par acquisition pour les 15 roulements XJTU-SY. Les données dérivées proviennent de [cette version du jeu de caractéristiques](https://github.com/stellumina/xjtu-sy-rul-benchmark/tree/b87d0be257fb78e8c0bd88f73a0ca0cb348263a9/data/features). Cinq plis réservent successivement chaque roulement au test. Les [scores](sorties_rul/scores.csv) donnent la RMSE en minutes et la somme des pénalités NASA par méthode, budget et graine. La présentation porte sur le volet CWRU. Le transfert d’un modèle entre les deux bancs reste à évaluer.
 
 ## Présentation et portée de la remise
 
