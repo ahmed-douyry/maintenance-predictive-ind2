@@ -22,6 +22,9 @@ def compare_results(reference, reproduced):
     b=pd.read_csv(Path(reproduced)/'metrics.csv').sort_values(keys).reset_index(drop=True)
     if not a[keys].equals(b[keys]):
         raise ValueError('Les combinaisons des modèles/domaines diffèrent de la référence.')
+    if a.duplicated(keys).any() or not np.isfinite([a.macro_f1, b.macro_f1]).all():
+        raise ValueError('Scores F1 non finis ou clés dupliquées.')
+    metric_rows = len(a)
     f1_difference=float(np.max(np.abs(a.macro_f1-b.macro_f1)))
     a=pd.read_csv(Path(reference)/'predictions.csv',dtype={'window_id':str})
     b=pd.read_csv(Path(reproduced)/'predictions.csv',dtype={'window_id':str})
@@ -32,12 +35,20 @@ def compare_results(reference, reproduced):
     same_classes=bool(np.array_equal(merged.pred_reference,merged.pred_reproduction))
     if not np.array_equal(merged.true_reference,merged.true_reproduction):
         raise ValueError('Les étiquettes de test diffèrent de la référence.')
-    max_probability_difference=float(np.max(np.abs(
-        merged[[f'p_{i}_reference' for i in range(4)]].to_numpy()-
-        merged[[f'p_{i}_reproduction' for i in range(4)]].to_numpy())))
-    return {'reference_metric_rows':len(pd.read_csv(Path(reference)/'metrics.csv')),
+    probabilities = [f'p_{i}' for i in range(4)]
+    for frame in (a, b):
+        values = frame[probabilities].to_numpy()
+        if not np.isfinite(values).all() or not np.array_equal(values.argmax(1), frame.pred):
+            raise ValueError("Probabilités et classes incompatibles")
+    max_probability_difference = float(np.max(np.abs(
+        merged[[col + '_reference' for col in probabilities]].to_numpy() -
+        merged[[col + '_reproduction' for col in probabilities]].to_numpy())))
+    return {'reference_metric_rows': metric_rows,
             'prediction_rows_compared':len(merged),'max_macro_f1_absolute_difference':f1_difference,
             'predicted_classes_exact_match':same_classes,
+            'classes_differentes_par_methode':{
+                method: int((g.pred_reference != g.pred_reproduction).sum())
+                for method, g in merged.groupby('method')},
             'max_probability_absolute_difference':max_probability_difference,
             'scientific_results_match_reference':same_classes and f1_difference<=1e-12,
             'timings_compared':False}
@@ -45,43 +56,50 @@ def compare_results(reference, reproduced):
 
 def compare_transfer_results(reference, reproduced):
     """Comparer chaque identifiant, cible et prédiction des deux transferts."""
-    import numpy as np
     import pandas as pd
-    checks = {}
-    for folder, file, keys, truth, prediction, tolerance in [
+    specifications = [
         ("resultats_rul_brut", "predictions.csv.gz",
-         ["domain", "pli", "graine", "budget", "methode", "bearing", "age_min"],
-         "rul_min", "prediction_min", 1e-4),
-        ("resultats_mfpt", "predictions.csv",
-         ["domain", "method", "seed", "fraction", "row"], "true", "pred", 0),
-    ]:
-        left = pd.read_csv(reference / folder / file)
-        right = pd.read_csv(reproduced / folder / file)
-        pairs = left.merge(right, on=keys, how="outer", validate="one_to_one", indicator=True)
-        if not (pairs._merge == "both").all():
-            raise ValueError(f"Observations différentes pour {folder}")
-        np.testing.assert_allclose(pairs[truth + "_x"], pairs[truth + "_y"], rtol=0, atol=1e-12)
-        error = float((pairs[prediction + "_x"] - pairs[prediction + "_y"]).abs().max())
-        if not np.isfinite(error):
-            raise ValueError(f"{folder} : écart de prédiction {error}")
-        checks[folder] = {"predictions": len(pairs), "max_difference": error, "match_reference": error <= tolerance}
-    for folder, keys, target in [
-            ("resultats_transfert_reprise/comparaison", ["domain","method","seed","fraction","row"], "pred"),
-            ("resultats_cwru_acquisitions", ["method","seed","domain","fraction","window_id"], "pred"),
-            ("resultats_xjtu_trajectoires", ["methode","budget","graine","bearing","age_min"], "prediction_min"),
-            ("resultats_xjtu_complets", ["methode","budget","graine","bearing","age_min"], "prediction_min")]:
-        a = pd.read_csv(reference/folder/"predictions.csv.gz").set_index(keys).sort_index()
-        b = pd.read_csv(reproduced/folder/"predictions.csv.gz").set_index(keys).sort_index()
-        if not a.index.is_unique or not a.index.equals(b.index):
-            raise ValueError(f"Identifiants différents pour {folder}")
-        truth = "true" if target == "pred" else "rul_min"
-        np.testing.assert_allclose(a[truth], b[truth], rtol=0, atol=1e-12)
-        error = float((a[target]-b[target]).abs().max())
-        if not np.isfinite(error) or b[target].isna().any():
-            raise ValueError(f"Prédiction non finie dans {folder}")
-        checks[folder] = {"predictions": len(a), "max_difference": error,
-                          "match_reference": error <= (0 if target=="pred" else 1e-4)}
+         ["domain", "pli", "graine", "budget", "methode", "bearing", "age_min"]),
+        ("resultats_mfpt", "predictions.csv", ["domain", "method", "seed", "fraction", "row"]),
+        ("resultats_transfert_reprise/comparaison", "predictions.csv.gz", ["domain","method","seed","fraction","row"]),
+        ("resultats_cwru_acquisitions", "predictions.csv.gz", ["method","seed","domain","fraction","window_id"]),
+        ("resultats_xjtu_trajectoires", "predictions.csv.gz", ["methode","budget","graine","bearing","age_min"]),
+        ("resultats_xjtu_complets", "predictions.csv.gz", ["methode","budget","graine","bearing","age_min"]),
+    ]
+    checks = {}
+    for folder, filename, keys in specifications:
+        left = pd.read_csv(reference / folder / filename)
+        right = pd.read_csv(reproduced / folder / filename)
+        checks[folder] = compare_predictions(left, right, keys)
     return checks
+
+
+def compare_predictions(left, right, keys):
+    """Aligner les observations et quantifier les écarts par méthode."""
+    import numpy as np
+
+    a = left.set_index(keys, verify_integrity=True).sort_index()
+    b = right.set_index(keys, verify_integrity=True).sort_index()
+    if not a.index.equals(b.index) or not len(a):
+        raise ValueError("Cohortes différentes ou vides")
+    diagnostic = "method" in keys
+    truth, pred = ("true", "pred") if diagnostic else ("rul_min", "prediction_min")
+    for frame in (a, b):
+        if not np.isfinite(frame[[truth, pred]]).all().all():
+            raise ValueError("Cible ou prédiction non finie")
+    np.testing.assert_allclose(a[truth], b[truth], rtol=0, atol=1e-12)
+    diff = (a[pred] - b[pred]).abs()
+    tolerance = 0 if diagnostic else 1e-4
+    groups = diff.groupby(level="method" if diagnostic else "methode")
+    return {
+        "predictions": len(diff), "match_reference": bool((diff <= tolerance).all()),
+        "tolerance_absolue": tolerance, "max_difference": float(diff.max()),
+        "par_methode": {
+            name: {"n": len(g), "hors_tolerance": int((g > tolerance).sum()),
+                   "ecart_moyen_absolu": float(g.mean()), "ecart_max": float(g.max())}
+            for name, g in groups
+        },
+    }
 
 
 def main():
@@ -124,6 +142,7 @@ def main():
             for name in names:
                 shutil.copy2(root/folder/name, output/folder/name)
     source = root/'Maintenance_predictive_IND2_complet.ipynb'
+    source_hash = hashlib.sha256(source.read_bytes()).hexdigest()
     notebook = nbformat.read(source, as_version=4)
     training_switches = 0
     for cell in notebook.cells:
@@ -167,7 +186,7 @@ def main():
     nbformat.write(notebook, output/'Maintenance_predictive_IND2_complet_execute.ipynb')
     report = {'status':'passed','mode':mode,'completed_utc':datetime.now(timezone.utc).isoformat(),
               'python':sys.version.split()[0], 'elapsed_seconds':time.perf_counter()-started,
-              'notebook_source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
+              'notebook_source_sha256':source_hash,
               'code_cells':code_total,'executed_cells':executed,'embedded_png_figures':figures,'isolated':True,
               'retrained_cwru_and_transfers':args.reentrainer,'refit_historical_rul_baselines':True,'original_results_overwritten':False}
     if args.reentrainer:
@@ -176,6 +195,12 @@ def main():
         if len(transfer_runs) != 1:
             raise ValueError("Le réentraînement doit produire une expérience de transfert.")
         report["comparison_transfers"] = compare_transfer_results(root,transfer_runs[0])
+        import pandas as pd
+        (historical_rul,) = output.glob("rul_reproduction_*")
+        report["comparison_transfers"]["sorties_rul"] = compare_predictions(
+            pd.read_csv(root / "sorties_rul/predictions.csv.gz"),
+            pd.read_csv(historical_rul / "predictions.csv.gz"),
+            ["methode", "graine", "budget", "bearing", "age_min"])
         if not (report['comparison_to_supplied_results']['scientific_results_match_reference']
                 and all(check['match_reference'] for check in report['comparison_transfers'].values())):
             report['status'] = 'executed_with_differences'

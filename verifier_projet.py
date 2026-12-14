@@ -267,6 +267,8 @@ def verify_checkpoints(root, results=None):
         frames[domain]=(ids,features,namespace['normalize_windows'](raw))
     pred=pd.read_csv(out/'predictions.csv',dtype={'window_id':str})
     manifest=json.loads((out/'training_manifest.json').read_text());largest=0.;checked=0
+    mismatch = 0
+    classes_changed = 0
     for item in manifest:
         if item['method']=='spectral_gb':model=joblib.load(out/item['model_file'])
         else:
@@ -279,12 +281,14 @@ def verify_checkpoints(root, results=None):
                           (pred.fraction==item['fraction'])&(pred.domain==domain)].set_index('window_id').loc[ids]
             saved=expected[[f'p_{i}' for i in range(4)]].to_numpy()
             error=float(np.max(np.abs(actual-saved)));largest=max(largest,error)
-            require(np.array_equal(actual.argmax(axis=1),expected.pred), f'Classes différentes pour {item["key"]}, {domain}.')
-            require(np.allclose(actual,saved,atol=1e-6,rtol=0), f'Probabilités différentes pour {item["key"]}, {domain} : écart maximal {error:.3g}.')
+            classes_changed += int((actual.argmax(axis=1) != expected.pred).sum())
+            require(np.isfinite(actual).all(), "Probabilités non finies")
+            mismatch += int((np.abs(actual - saved).max(axis=1) > 1e-6).sum())
             checked+=len(ids)
     require(checked==164880,'Toutes les prédictions n’ont pas été recalculées.')
     return {'models_reloaded':len(manifest),'predictions_recomputed_from_checkpoints':checked,
-            'predicted_classes_exact_match':True,'max_probability_absolute_difference':largest,
+            'concordance':mismatch == 0 and classes_changed == 0, 'hors_tolerance':mismatch,
+            'classes_differentes':classes_changed, 'predicted_classes_exact_match':classes_changed == 0,'max_probability_absolute_difference':largest,
             'probability_absolute_tolerance':1e-6,'training_performed':False}
 
 
@@ -305,10 +309,14 @@ def main():
         report['checkpoint_verification']=verify_checkpoints(args.racine,args.resultats)
         report['checkpoints_rul_complets']=verify_rul_checkpoints(args.racine)
         report['checkpoints_rul_trajectoires']=verify_rul_checkpoints(args.racine, par_roulement=True)
+    if any(isinstance(v, dict) and v.get('concordance') is False for v in report.values()):
+        report['status'] = 'executed_with_differences'
     if args.rapport:
         args.rapport.parent.mkdir(parents=True,exist_ok=True)
         args.rapport.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
     print(json.dumps(report,indent=2,ensure_ascii=False))
+    if report["status"] != "passed":
+        raise SystemExit(1)
 
 
 if __name__=='__main__':

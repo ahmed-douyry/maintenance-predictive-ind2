@@ -14,6 +14,8 @@ def verify_extensions(root):
     p=pd.read_csv(out/"predictions.csv.gz")
     ann=pd.read_csv(out/"annotations.csv.gz")
     loaded=0
+    mismatch = 0
+    largest = 0.0
     for domain,group in p.groupby("domain"):
         meta,x=load_domain(root,domain)
         age=torch.tensor(meta.age_min.values,dtype=torch.float32)
@@ -39,7 +41,10 @@ def verify_extensions(root):
                 model=Regression();model.load_state_dict(checkpoint["state"]);model.eval()
                 with torch.no_grad():actual=model((x[test]-checkpoint["mean"])/checkpoint["scale"],age[test]).numpy()*100
                 loaded+=1
-            np.testing.assert_allclose(np.maximum(0,actual),g.prediction_min,rtol=2e-6,atol=3e-5)
+            values = np.maximum(0, actual)
+            assert np.isfinite(values).all()
+            mismatch += int((~np.isclose(values, g.prediction_min, rtol=2e-6, atol=3e-5)).sum())
+            largest = max(largest, float(np.abs(values - g.prediction_min).max()))
     historical=pd.read_csv(root/"sorties_rul/predictions.csv.gz").assign(domain="xjtu_15")
     keys=["domain","methode","budget","graine"]
     scores=group_rul(pd.concat([historical,p]),keys).sort_values(keys)
@@ -57,5 +62,6 @@ def verify_extensions(root):
     b=pd.read_csv(root/"reference_metrics/mfpt_scores.csv").sort_values(mk)
     assert len(a)==54 and a[mk].reset_index(drop=True).equals(b[mk].reset_index(drop=True))
     np.testing.assert_allclose(a.drop(columns=mk),b.drop(columns=mk),atol=1e-12)
-    return dict(rul_score_rows=len(saved),rul_checkpoint_evaluations=loaded,mfpt_score_rows=len(b),
+    return dict(concordance=mismatch == 0, hors_tolerance=mismatch, ecart_max_min=largest,
+                rtol=2e-6, atol_minutes=3e-5, rul_score_rows=len(saved),rul_checkpoint_evaluations=loaded,mfpt_score_rows=len(b),
                 raw_rul_prediction_rows=len(p),diagnostic_prediction_rows=len(mf))
