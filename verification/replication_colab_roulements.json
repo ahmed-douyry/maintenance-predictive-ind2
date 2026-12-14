@@ -1,0 +1,40 @@
+{
+  "predictions": 552960,
+  "match_reference": false,
+  "tolerance_absolue": 0.0001,
+  "max_difference": 0.0195159912109375,
+  "par_methode": {
+    "gb": {
+      "n": 110592,
+      "hors_tolerance": 0,
+      "ecart_moyen_absolu": 5.88958908729224e-14,
+      "ecart_max": 9.094947017729282e-13
+    },
+    "mediane": {
+      "n": 110592,
+      "hors_tolerance": 0,
+      "ecart_moyen_absolu": 0.0,
+      "ecart_max": 0.0
+    },
+    "scratch": {
+      "n": 110592,
+      "hors_tolerance": 21705,
+      "ecart_moyen_absolu": 8.143079038644728e-05,
+      "ecart_max": 0.0068359375
+    },
+    "ssl_ajuste": {
+      "n": 110592,
+      "hors_tolerance": 45779,
+      "ecart_moyen_absolu": 0.00016779424552421714,
+      "ecart_max": 0.0195159912109375
+    },
+    "ssl_gele": {
+      "n": 110592,
+      "hors_tolerance": 21068,
+      "ecart_moyen_absolu": 0.00031361980546972955,
+      "ecart_max": 0.01092529296875
+    }
+  },
+  "scores_recalcules": 60,
+  "fichiers_modeles": 255
+}

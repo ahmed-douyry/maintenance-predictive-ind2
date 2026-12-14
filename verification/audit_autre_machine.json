@@ -1,0 +1,86 @@
+{
+  "status": "executed_with_differences",
+  "audit_utc": "2026-12-14T14:24:18.698569+00:00",
+  "python": "3.10.22",
+  "environment": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "torch": "2.9.0+cpu",
+    "matplotlib": "3.10.7",
+    "joblib": "1.5.2",
+    "nbformat": "5.10.4",
+    "nbclient": "0.10.2"
+  },
+  "checks": [
+    "notebook_syntaxe_configuration_et_sorties",
+    "integrite_csv_classes_effectifs_decoupage_gardes",
+    "budgets_reels_et_annotations_imbriquees_sans_test",
+    "60_modeles_6_encodeurs_historiques_et_gel_avant_test",
+    "164880_predictions_alignees_180_F1_accuracy_logloss_recalcules",
+    "moyennes_ecarts_types_48_deltas_erreurs_efficacite_et_120_ecarts_transfert",
+    "4521_fois_40_caracteristiques_recalculees_depuis_le_notebook",
+    "presentation_15_pages_16_9_noms_resultats_et_notes",
+    "empreintes_de_tous_les_fichiers_du_manifeste"
+  ],
+  "notebook_cells": 94,
+  "python_cells": 49,
+  "models": 60,
+  "ssl_encoders": 6,
+  "windows": 4521,
+  "metric_rows": 180,
+  "prediction_rows": 164880,
+  "paired_comparisons": 48,
+  "new_training_performed_by_this_audit": false,
+  "experiences_externes": {
+    "concordance": true,
+    "hors_tolerance": 0,
+    "ecart_max_min": 6.039613253960852e-14,
+    "rtol": 2e-06,
+    "atol_minutes": 3e-05,
+    "rul_score_rows": 159,
+    "rul_checkpoint_evaluations": 303,
+    "mfpt_score_rows": 54,
+    "raw_rul_prediction_rows": 37785,
+    "diagnostic_prediction_rows": 19971
+  },
+  "experiences_reprise": {
+    "fenetres_cwru": 2340,
+    "predictions_cwru": 234000,
+    "scores_cwru": 200,
+    "acquisitions_xjtu": 9216,
+    "roulements_xjtu": 15,
+    "predictions_rul": 552960,
+    "scores_rul": 60
+  },
+  "checkpoint_verification": {
+    "models_reloaded": 60,
+    "predictions_recomputed_from_checkpoints": 164880,
+    "concordance": true,
+    "hors_tolerance": 0,
+    "classes_differentes": 0,
+    "predicted_classes_exact_match": true,
+    "max_probability_absolute_difference": 8.642673492431641e-07,
+    "probability_absolute_tolerance": 1e-06,
+    "training_performed": false
+  },
+  "checkpoints_rul_complets": {
+    "concordance": true,
+    "hors_tolerance": 0,
+    "ecart_max_min": 4.547473508864641e-13,
+    "rtol": 1e-06,
+    "atol_minutes": 1e-05,
+    "checkpoints_recharges": 240,
+    "predictions_verifiees": 552960
+  },
+  "checkpoints_rul_trajectoires": {
+    "concordance": false,
+    "hors_tolerance": 1065,
+    "ecart_max_min": 0.001953125,
+    "rtol": 1e-06,
+    "atol_minutes": 1e-05,
+    "checkpoints_recharges": 240,
+    "predictions_verifiees": 552960
+  }
+}

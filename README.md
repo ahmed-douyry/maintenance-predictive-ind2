@@ -172,3 +172,7 @@ Assistance IA utilisée pour la préparation du code, la structuration du notebo
 Les chemins affichés dans les sorties du notebook ont été rendus relatifs lors de la préparation du dépôt ; les calculs, scores et poids sont inchangés.
 
 [Reprendre le projet dans un autre compte après un git pull](docs/reprise.md)
+
+## Réplication Colab par roulement
+
+Les [60 scores](resultats_colab_roulements/scores.csv) ont été recalculés à partir de 552,960 prédictions. Le dossier comprend 255 fichiers de modèles. La comparaison avec la référence Mac utilise une tolérance absolue de 0,0001 minute. Écart maximal observé : 0.019516 minutes. [Détail par méthode](verification/replication_colab_roulements.json).

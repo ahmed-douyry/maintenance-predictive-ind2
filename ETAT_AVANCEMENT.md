@@ -37,3 +37,19 @@ Le dossier de la relance est `reproductions/replication_mac/`. À l’instant de
 5. Mettre à jour le tableau des exigences et les preuves avec l’issue effective de la réplication. Le modèle temporel RUL et le transfert de tâche CWRU vers RUL sont des extensions facultatives non réalisées. L’article scientifique reste hors du périmètre autorisé.
 
 **Message à donner au prochain assistant** : « Lis ETAT_AVANCEMENT.md, vérifie les fichiers réellement copiés et les rapports plus récents que ce point de sauvegarde. Termine la réplication et les contrôles encore ouverts en préservant toutes les références et l’article. »
+
+## Reprise Linux après le pull de 4ef40b2
+
+Python 3.10.22, dépendances CPU de reprise. Les trois blocs restants ont été réentraînés dans des dossiers neufs. Le rapport final du Mac reste absent de cette copie. Comparaison par identifiant sur les mêmes observations et cibles.
+
+| Bloc | Prédictions | Hors tolérance | Écart maximal |
+|---|---:|---:|---:|
+| cwru_groupes | 234000 | 0 | 0 |
+| xjtu_acquisitions | 552960 | 0 | 0 |
+| xjtu_roulements | 552960 | 79763 | 0.018528 |
+
+Les classes sont comparées exactement, les RUL avec une tolérance absolue de 0,0001 minute. Le détail par méthode figure dans le rapport de réplication. [Comparaisons](verification/replication_linux_blocs.json) · [Audit des checkpoints](verification/audit_autre_machine.json).
+
+## Réplication Colab par roulement
+
+Les [60 scores](resultats_colab_roulements/scores.csv) ont été recalculés à partir de 552,960 prédictions. Le dossier comprend 255 fichiers de modèles. La comparaison avec la référence Mac utilise une tolérance absolue de 0,0001 minute. Écart maximal observé : 0.019516 minutes. [Détail par méthode](verification/replication_colab_roulements.json).

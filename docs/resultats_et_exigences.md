@@ -55,3 +55,15 @@ Les 19 tests couvrent notamment l’asymétrie NASA, les horizons tronqués, les
 La relecture des poids historiques sur Mac conserve toutes les classes CWRU, avec six vecteurs de probabilités au-delà de la tolérance absolue de 10⁻⁶. Pour les prédictions importées de RUL, sept valeurs du pilote ou de son transfert et 878 valeurs du protocole complet par acquisitions dépassent leurs tolérances respectives. L’écart absolu maximal du dernier protocole est de 0,00123 minute après arrondi supérieur. L’audit renvoie le statut `executed_with_differences` et le code de sortie 1 à la fin des comparaisons. [Rapport détaillé](../verification/audit_mac.json)
 
 Le réentraînement sur Mac modifie 196 classes prédites du GB et 16 du CNN de zéro sur le diagnostic historique. Les trois variantes SSL reproduisent toutes leurs classes. À 5 % sur CWRU 3 HP, le GB passe de 92,77 % à 91,85 % de Macro-F1, tandis que le SSL ajusté reste à 91,91 %. L’ordre de ces deux méthodes s’inverse à cette précision. La comparaison appariée SSL contre CNN au même budget conserve son gain moyen de 2,35 points. Sur les indicateurs XJTU-SY historiques, la médiane reproduit les prédictions et le GB présente un écart maximal de 93,28 minutes. Les résultats de référence et les prédictions de la réplication sont conservés séparément.
+
+## Reprise Linux après le pull de 4ef40b2
+
+Python 3.10.22, dépendances CPU de reprise. Les trois blocs restants ont été réentraînés dans des dossiers neufs. Le rapport final du Mac reste absent de cette copie. Comparaison par identifiant sur les mêmes observations et cibles.
+
+| Bloc | Prédictions | Hors tolérance | Écart maximal |
+|---|---:|---:|---:|
+| cwru_groupes | 234000 | 0 | 0 |
+| xjtu_acquisitions | 552960 | 0 | 0 |
+| xjtu_roulements | 552960 | 79763 | 0.018528 |
+
+Les classes sont comparées exactement, les RUL avec une tolérance absolue de 0,0001 minute. Le détail par méthode figure dans le rapport de réplication. [Comparaisons](../verification/replication_linux_blocs.json) · [Audit des checkpoints](../verification/audit_autre_machine.json).
