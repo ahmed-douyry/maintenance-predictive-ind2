@@ -10,7 +10,7 @@ Auteurs : **Ahmed Douyry, Imane Mekkaoui et Yazid Essoktani**. Master SDIA, ENSE
 
 Les 15 diapositives sont au format 16:9. Les durées indiquées totalisent 12 minutes ; les réponses aux questions sont séparées du discours. Les notes sont intégrées aux 15 diapositives du PowerPoint et conservées dans le PDF complémentaire.
 
-Les nombres proviennent de `sorties_experience/` et `analyse_scientifique/`. Les diapositives 14 et 15 intègrent le diagnostic sur MFPT et les résultats de pronostic XJTU-SY et PRONOSTIA. Le résultat principal reste conditionnel : à 5 % sur la charge 3, SSL ajusté moins CNN = **+2,35 ± 2,91 points**, sans supériorité générale sur la baseline spectrale. Les barres représentent des écarts-types entre trois graines.
+La diapositive 14 utilise la RMSE moyenne sur les trois régimes XJTU-SY à 5 % des acquisitions. La note 15 compare les méthodes à trois roulements annotés. [Par acquisition](../resultats_xjtu_complets/scores.csv) · [Par roulement](../resultats_xjtu_trajectoires/scores.csv) Les diapositives 14 et 15 intègrent le diagnostic sur MFPT et les résultats de pronostic XJTU-SY et PRONOSTIA. Le résultat principal reste conditionnel : à 5 % sur la charge 3, SSL ajusté moins CNN = **+2,35 ± 2,91 points**, sans supériorité générale sur la baseline spectrale. Les barres représentent des écarts-types entre trois graines.
 
 ## Sources des visuels
 
@@ -26,6 +26,6 @@ Les nombres proviennent de `sorties_experience/` et `analyse_scientifique/`. Les
 
 Les éléments de texte, formes, flèches et graphiques principaux sont modifiables. Les photographies et cartes d’activation restent des images. Les sources détaillées figurent aussi dans les notes. Les droits des éléments externes restent ceux indiqués par leurs auteurs.
 
-Le PPTX est le fichier source employé pour créer la version Canva. Le PDF a été rendu depuis cette source avec LibreOffice. L’export natif Canva et l’affichage dans Microsoft PowerPoint ne sont pas annoncés comme vérifiés. Le lien Canva peut exiger une connexion et un accès autorisé.
+Le PPTX est le fichier source employé pour créer la version Canva. Le rendu PDF initial provient de LibreOffice. La page 14 et les deux dernières pages des notes ont été actualisées avec les résultats de la reprise. L’export natif Canva et l’affichage dans Microsoft PowerPoint ne sont pas annoncés comme vérifiés. Le lien Canva peut exiger une connexion et un accès autorisé.
 
 Assistance IA : aide au code, à la structuration du notebook, à l’analyse, à la conception des diapositives et aux vérifications techniques. Les auteurs doivent comprendre et valider le contenu présenté.

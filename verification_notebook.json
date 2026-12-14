@@ -1,11 +1,11 @@
 {
   "status": "passed",
-  "python_cells": 45,
-  "notebook_cells": 87,
-  "embedded_figures": 11,
+  "python_cells": 49,
+  "notebook_cells": 94,
+  "embedded_figures": 14,
   "isolated_from_project": true,
   "default_mode": "relecture CWRU et transferts, réajustement des baselines tabulaires historiques",
-  "audit_notebook": "verification/relecture_extensions.json",
+  "audit_notebook": "verification/relecture_mac.json",
   "reproduction_cwru": "verification/reproduction_complete.json",
   "reproduction_experiences_externes": "verification/reproduction_transferts.json"
 }

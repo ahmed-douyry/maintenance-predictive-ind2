@@ -1,0 +1,24 @@
+test_agregation (test_extensions.Metriques) ... ok
+test_cibles_tronquees (test_extensions.Metriques) ... ok
+test_depassement (test_extensions.Metriques) ... ok
+test_exact_et_asymetrie (test_extensions.Metriques) ... ok
+test_budgets_et_partitions (test_extensions.Partitions) ... ok
+test_femto_endpoints (test_extensions.Partitions) ... ok
+test_acquisition_partagee_rejetee (test_extensions.Reprise) ... ok
+test_mfpt_cible_seule_cohorte (test_extensions.Reprise) ... ok
+test_nasa_donnees_invalides (test_extensions.Reprise) ... ok
+test_nasa_somme_par_roulement (test_extensions.Reprise) ... ok
+test_xjtu_complet_couverture_et_voies (test_extensions.Reprise) ... ok
+test_selections_et_scores_livres (test_extensions.TrajectoiresAnnotees) ... ok
+test_augmentations_shape_and_mask (test_notebook_protocol.NotebookProtocol) ... ok
+test_budget_nested_and_rounding_per_class (test_notebook_protocol.NotebookProtocol) ... ok
+test_contrastive_gradient_and_invalid_batch (test_notebook_protocol.NotebookProtocol) ... ok
+test_encoder_dimensions_and_parameters (test_notebook_protocol.NotebookProtocol) ... ok
+test_exact_mat_channel_99 (test_notebook_protocol.NotebookProtocol) ... ok
+test_normalization_is_per_window (test_notebook_protocol.NotebookProtocol) ... ok
+test_split_guard_and_duplicate_detection (test_notebook_protocol.NotebookProtocol) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.792s
+
+OK

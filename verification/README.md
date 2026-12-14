@@ -2,6 +2,12 @@
 
 Cette vérification porte sur le **code, les données, les résultats et la présentation**. L’article scientifique Word/PDF est hors du périmètre demandé pour cette mise à jour.
 
+## Contrôles sur Mac arm64
+
+Le notebook livré contient 49 cellules de code exécutées. Les nouveaux tests recalculent également les scores à partir des 552 960 prédictions de l’expérience par trajectoires. Le rapport de relecture des poids conserve les tolérances de référence, compte tous les dépassements et rend un code de sortie 1 en cas de divergence numérique. [Relecture du notebook](relecture_mac.json) · [19 tests](tests_mac.txt) · [Audit des checkpoints](audit_mac.json)
+
+La version antérieure du manifeste de livraison reste disponible pour identifier la livraison historique. Le manifeste à la racine décrit les fichiers de la livraison actualisée. [Manifeste historique](manifeste_historique.json)
+
 ## Vérification des extensions
 
 Les rapports datés de novembre concernent le volet historique CWRU. Les contrôles de décembre couvrent les 45 cellules du notebook étendu, les trois jeux externes, les partitions, les scores RUL et le rechargement des checkpoints de régression. Les tests incluent les RUL officielles des trajectoires tronquées, le signe du score NASA et sa stabilité numérique.

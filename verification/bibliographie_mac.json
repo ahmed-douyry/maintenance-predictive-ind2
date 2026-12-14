@@ -1,0 +1,163 @@
+[
+  {
+    "cle": "smith2015",
+    "reference": "https://doi.org/10.1016/j.ymssp.2015.04.021",
+    "statut": "titre_concordant",
+    "source": "https://api.crossref.org/works/10.1016/j.ymssp.2015.04.021/transform/application/vnd.citationstyles.csl+json",
+    "titre_editeur": "Rolling element bearing diagnostics using the Case Western Reserve University data: A benchmark study"
+  },
+  {
+    "cle": "zhang2024survey",
+    "reference": "https://doi.org/10.1109/TPAMI.2024.3387317",
+    "source": "https://api.crossref.org/works/10.1109/TPAMI.2024.3387317",
+    "titre_editeur": "Self-Supervised Learning for Time Series Analysis: Taxonomy, Progress, and Prospects",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "timesurl2024",
+    "reference": "https://doi.org/10.1609/aaai.v38i12.29299",
+    "source": "https://api.crossref.org/works/10.1609/aaai.v38i12.29299",
+    "titre_editeur": "TimesURL: Self-Supervised Contrastive Learning for Universal Time Series Representation Learning",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "leakage2024",
+    "reference": "https://doi.org/10.1109/ACCESS.2024.3497716",
+    "statut": "titre_concordant",
+    "source": "https://api.crossref.org/works/10.1109/ACCESS.2024.3497716/transform/application/vnd.citationstyles.csl+json",
+    "titre_editeur": "Impact of Data Leakage in Vibration Signals Used for Bearing Fault Diagnosis"
+  },
+  {
+    "cle": "oneshot2024",
+    "reference": "https://doi.org/10.1016/j.ifacol.2024.07.309",
+    "source": "https://api.crossref.org/works/10.1016/j.ifacol.2024.07.309",
+    "titre_editeur": "Multi-Modal Self-Supervised Learning for Cross-Domain One-Shot Bearing Fault Diagnosis",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "domingues2024",
+    "reference": "https://doi.org/10.36001/phmconf.2024.v16i1.4183",
+    "source": "https://api.crossref.org/works/10.36001/phmconf.2024.v16i1.4183",
+    "titre_editeur": "Development of a methodology for diagnosing faults in bearings operating under variable operating conditions based on self-supervised learning",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "cai2025",
+    "reference": "https://doi.org/10.1016/j.cie.2025.111106",
+    "source": "https://api.crossref.org/works/10.1016/j.cie.2025.111106",
+    "titre_editeur": "Spatial-temporal graph attention contrastive learning for semi-supervised bearing fault diagnosis with limited labeled samples",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "li2025",
+    "reference": "https://doi.org/10.1016/j.ress.2024.110597",
+    "source": "https://api.crossref.org/works/10.1016/j.ress.2024.110597",
+    "titre_editeur": "Label-guided contrastive learning with weighted pseudo-labeling: A novel mechanical fault diagnosis method with insufficient annotated data",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "tccp2025",
+    "reference": "https://doi.org/10.1016/j.engappai.2025.111537",
+    "source": "https://api.crossref.org/works/10.1016/j.engappai.2025.111537",
+    "titre_editeur": "A temporal cross-contrastive self-supervised learning framework for high-speed train bearing fault diagnosis: addressing limited labeling and speed variability",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "vieira2026",
+    "reference": "https://doi.org/10.1016/j.ymssp.2026.114640",
+    "source": "https://api.crossref.org/works/10.1016/j.ymssp.2026.114640",
+    "titre_editeur": "Towards a more realistic evaluation of machine learning models for bearing fault diagnosis",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "knap2026",
+    "reference": "https://doi.org/10.36001/phme.2026.v9i1.4924",
+    "source": "https://api.crossref.org/works/10.36001/phme.2026.v9i1.4924",
+    "titre_editeur": "Leakage-Safe, Reproducible Benchmarking for Vibration-Based Fault Diagnosis",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "fdacl2026",
+    "reference": "https://doi.org/10.3390/s26175349",
+    "statut": "titre_concordant",
+    "source": "https://api.crossref.org/works/10.3390/s26175349/transform/application/vnd.citationstyles.csl+json",
+    "titre_editeur": "Bearing Single-Source Domain Generalization Fault Diagnosis Method Based on Adaptive Frequency-Domain Augmentation and Unsupervised Contrastive Learning"
+  },
+  {
+    "cle": "physics2026",
+    "reference": "https://doi.org/10.1016/j.ins.2026.123252",
+    "source": "https://api.crossref.org/works/10.1016/j.ins.2026.123252",
+    "titre_editeur": "A physics-informed generalization framework for cross-condition bearing fault diagnosis with limited labeled data",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "survey2026",
+    "reference": "https://doi.org/10.1109/ACCESS.2026.3732057",
+    "source": "https://api.crossref.org/works/10.1109/ACCESS.2026.3732057",
+    "titre_editeur": "Integrated Transfer and Self-Supervised Learning for Data-Efficient Bearing Fault Diagnosis: A Survey Toward Industry 5.0",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "zaidi2026",
+    "reference": "https://doi.org/10.3390/pr14152452",
+    "source": "https://api.crossref.org/works/10.3390/pr14152452",
+    "titre_editeur": "Self-Supervised CNN–Transformer Anomaly Detection for Bearing Health Monitoring",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "simclr2020",
+    "reference": "https://proceedings.mlr.press/v119/chen20j.html",
+    "source": "https://proceedings.mlr.press/v119/chen20j.html",
+    "titre_editeur": "A Simple Framework for Contrastive Learning of Visual Representations",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "ts2vec2022",
+    "reference": "https://arxiv.org/abs/2106.10466",
+    "source": "https://arxiv.org/abs/2106.10466",
+    "titre_editeur": "TS2Vec: Towards Universal Representation of Time Series",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "tfc2022",
+    "reference": "https://arxiv.org/abs/2206.08496",
+    "source": "https://arxiv.org/abs/2206.08496",
+    "titre_editeur": "Self-Supervised Contrastive Pre-Training For Time Series via Time-Frequency Consistency",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "timesiam2024",
+    "reference": "https://arxiv.org/abs/2402.02475",
+    "source": "https://arxiv.org/abs/2402.02475",
+    "titre_editeur": "TimeSiam: A Pre-Training Framework for Siamese Time-Series Modeling",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "timedrl2024",
+    "reference": "https://arxiv.org/abs/2410.12606",
+    "source": "https://arxiv.org/abs/2410.12606",
+    "titre_editeur": "Self-Supervised Learning of Disentangled Representations for Multivariate Time-Series",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "wang2020",
+    "reference": "https://doi.org/10.1109/TR.2018.2882682",
+    "source": "https://api.crossref.org/works/10.1109/TR.2018.2882682",
+    "titre_editeur": "A Hybrid Prognostics Approach for Estimating Remaining Useful Life of Rolling Element Bearings",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "nectoux2012",
+    "reference": "https://hal.science/hal-00719503",
+    "source": "https://api.archives-ouvertes.fr/search/?q=halId_s:hal-00719503&fl=title_s&wt=json",
+    "titre_editeur": "PRONOSTIA : An experimental platform for bearings accelerated degradation tests.",
+    "statut": "titre_concordant"
+  },
+  {
+    "cle": "lim2014",
+    "reference": "https://doi.org/10.36001/phmconf.2014.v6i1.2348",
+    "source": "https://api.crossref.org/works/10.36001/phmconf.2014.v6i1.2348",
+    "titre_editeur": "Estimation of Remaining Useful Life Based on Switching Kalman Filter Neural Network Ensemble",
+    "statut": "titre_concordant"
+  }
+]

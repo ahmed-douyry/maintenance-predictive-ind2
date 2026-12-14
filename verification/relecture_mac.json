@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "mode": "lecture",
+  "completed_utc": "2026-12-14T13:46:29.825094+00:00",
+  "python": "3.10.22",
+  "elapsed_seconds": 31.548029292000138,
+  "notebook_source_sha256": "968b643fab9be1ac734d8744cd39d29a28cb51afddf7cfbc673b76a790953ba7",
+  "code_cells": 49,
+  "executed_cells": 49,
+  "embedded_png_figures": 14,
+  "isolated": true,
+  "retrained_cwru_and_transfers": false,
+  "refit_historical_rul_baselines": true,
+  "original_results_overwritten": false
+}

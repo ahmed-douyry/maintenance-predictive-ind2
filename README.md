@@ -19,15 +19,17 @@ Le diagnostic complémentaire affecte les fichiers entiers à l’apprentissage 
 |---|---|
 | Diagnostic à acquisitions disjointes | [Budgets](resultats_cwru_acquisitions/label_budgets.csv) · [Résultats par graine](resultats_cwru_acquisitions/scores.csv) · [Courbes](resultats_cwru_acquisitions/performance.png) |
 | Pronostic sur trois régimes | [Acquisitions et empreintes](donnees_xjtu_completes/acquisitions.csv) · [Scores](resultats_xjtu_complets/scores.csv) · [Par roulement](resultats_xjtu_complets/scores_par_roulement.csv) · [Trajectoires](resultats_xjtu_complets/trajectoires.png) |
+| Coût en trajectoires XJTU-SY | [Budgets en roulements entiers](resultats_xjtu_trajectoires/budgets.csv) · [Scores par graine](resultats_xjtu_trajectoires/scores.csv) · [RMSE et log NASA](resultats_xjtu_trajectoires/performance.png) |
 | Contrôle cible MFPT | [Scores avec CNN appris sur MFPT seul](resultats_transfert_reprise/comparaison/scores.csv) · [Concordance des réexécutions](resultats_transfert_reprise/comparaison_environnements.csv) |
 
-Les nouvelles expériences utilisent Python 3.10.14 et les versions indiquées dans `requirements.reprise.txt`. Le verrou historique reste associé aux checkpoints historiques. Pour reproduire les ajouts en CPU dans de nouveaux dossiers depuis la racine du dépôt :
+Le contrôle par trajectoires a été entraîné sur Mac avec Python 3.10.22. Les expériences de reprise antérieures utilisent Python 3.10.14 et les versions indiquées dans `requirements.reprise.txt`. Le verrou historique reste associé aux checkpoints historiques. Pour reproduire les ajouts en CPU dans de nouveaux dossiers depuis la racine du dépôt :
 
 ```bash
 python -m pip install -r requirements.reprise.txt
 python -m extensions.acquisitions reproductions/cwru_groupes
 python -m extensions.xjtu_complet entrainer donnees_xjtu_completes reproductions/xjtu_15_brut
 python -m extensions.mfpt_cible reproductions/mfpt_cible
+python -m extensions.xjtu_complet trajectoires donnees_xjtu_completes reproductions/xjtu_par_roulement
 ```
 
 Pour reconstruire les fenêtres à partir des originaux, télécharger les six volumes RAR, vérifier leurs empreintes depuis le répertoire des volumes avec `sha256sum -c /chemin/du/depot/verification/xjtu_volumes.sha256`, puis extraire le premier volume avec `unrar x XJTU-SY_Bearing_Datasets.part01.rar`. Depuis le dépôt, exécuter `python -m extensions.xjtu_complet preparer /chemin/XJTU-SY_Bearing_Datasets reproductions/fenetres_xjtu`. [Distribution des auteurs](https://github.com/WangBiaoXJTU/xjtu-sy-bearing-datasets) · [Volumes bruts](https://drive.google.com/drive/folders/1ueg67JZcIoAM6KiOz1a4XDkh6lh2Y8Ii)
@@ -60,9 +62,17 @@ Environnement de référence : **Python 3.12, Linux, PyTorch CPU**.
 
 ```bash
 python3 -m venv .venv
-# Linux / macOS
+# Linux (référence historique, Python 3.12)
 source .venv/bin/activate
 python -m pip install -r requirements.lock.txt
+```
+
+Sur Mac arm64, créer l’environnement de reprise avec Python 3.10. Les versions installées sur la machine de validation figurent dans le rapport.
+
+```bash
+uv venv --python 3.10 .venv
+uv pip install --python .venv/bin/python -r requirements.reprise.txt
+source .venv/bin/activate
 ```
 
 ## Vérifier ou reproduire depuis un terminal
@@ -106,6 +116,8 @@ Les CSV `reference_*` correspondent à l’exécution antérieure et servent uni
 Le dépôt est privé. Télécharger son ZIP depuis une session GitHub autorisée, l’extraire et placer le dossier du projet dans Google Drive, ou utiliser un dossier Colab déjà extrait. Aucun jeton GitHub n’est à inscrire dans le notebook.
 
 Le montage de Drive est **facultatif**. Pour l’activer dans Colab, définir `UTILISER_GOOGLE_DRIVE = True` et renseigner `DOSSIER_PROJET_DRIVE` avec le chemin exact du dossier contenant `csv/signaux_fenetres.csv`. En local, garder `False`. La recherche aléatoire du premier dossier CSV de tout le Drive a été supprimée.
+
+Les tests sur Mac, les prédictions réévaluées et les écarts numériques figurent dans le [rapport de validation](docs/resultats_et_exigences.md#validation-sur-mac).
 
 Le calcul de référence a été vérifié sous Linux, Python 3.12 et les versions de `requirements.txt`. L’authentification Drive et le runtime Colab ne sont pas annoncés comme testés ; des versions différentes peuvent modifier les résultats ou les durées.
 
@@ -153,7 +165,7 @@ La [présentation finale](presentation/README.md) contient 15 diapositives en 16
 
 Le notebook et la présentation couvrent également le contrôle par acquisition et le pronostic brut sur les trois régimes. L’article Word/PDF est exclu de cette mise à jour à la demande des auteurs ; il reste nécessaire pour la remise complète du module. Les transferts exécutés couvrent CWRU vers MFPT et XJTU-SY vers PRONOSTIA. La répartition réelle des contributions doit être renseignée par les membres du groupe.
 
-Les 23 références sont une bibliographie préparatoire, majoritairement de 2024 à 2026. Les niveaux de consultation sont conservés dans le CSV : aucune lecture intégrale supplémentaire ne doit être déduite d’un contrôle technique des liens.
+Les 23 titres de la bibliographie ont été comparés aux métadonnées des éditeurs, de Crossref, de HAL ou d’arXiv. [Vérification référence par référence](verification/bibliographie_mac.json) Les niveaux de consultation sont conservés dans le CSV : aucune lecture intégrale supplémentaire ne doit être déduite d’un contrôle technique des liens.
 
 Assistance IA utilisée pour la préparation du code, la structuration du notebook, l’aide à l’analyse, la présentation et les vérifications techniques ; les auteurs restent responsables de vérifier et comprendre le contenu. Les références les plus proches doivent être lues intégralement avant l’article.
 

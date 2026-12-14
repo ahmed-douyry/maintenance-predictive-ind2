@@ -103,3 +103,41 @@ class Reprise(unittest.TestCase):
         for _,g in target.groupby(["seed","fraction"]):
             np.testing.assert_array_equal(g.row,cohort)
             np.testing.assert_array_equal(g.true,meta.loc[cohort,"label"])
+
+
+class TrajectoiresAnnotees(unittest.TestCase):
+    def test_selections_et_scores_livres(self):
+        from pathlib import Path
+        import pandas as pd
+        from extensions.analyse import group_rul
+        from extensions.controle_reprise import same_scores
+        from extensions.xjtu_complet import budgets_roulements
+
+        root = Path(__file__).resolve().parents[1]
+        out = root / "resultats_xjtu_trajectoires"
+        meta = pd.read_csv(root / "donnees_xjtu_completes/acquisitions.csv")
+        marks = pd.read_csv(out / "annotations.csv.gz").groupby(["pli", "graine", "budget"])
+        self.assertEqual(marks.ngroups, 60)
+        for fold in range(1, 6):
+            train = meta.index[~meta.pli.isin([fold, fold % 5 + 1])].to_numpy()
+            for seed in (17, 42, 2026):
+                previous = set()
+                for count, rows in budgets_roulements(meta, train, seed):
+                    saved = marks.get_group((fold, seed, count))
+                    np.testing.assert_array_equal(saved.row, rows)
+                    np.testing.assert_array_equal(saved.bearing, meta.iloc[rows].bearing)
+                    names = set(saved.bearing)
+                    self.assertEqual(len(names), count)
+                    self.assertTrue(previous < names)
+                    previous = names
+                    self.assertEqual(set(rows), set(meta.index[meta.bearing.isin(names)]))
+                    self.assertEqual(meta.iloc[rows].regime.nunique(), min(count, 3))
+        pred = pd.read_csv(out / "predictions.csv.gz")
+        keys = ["methode", "budget", "graine"]
+        truth = meta.set_index(["bearing", "age_min"])[["rul_min", "pli"]].sort_index()
+        self.assertEqual(pred.groupby(keys).ngroups, 60)
+        for _, g in pred.groupby(keys):
+            actual = g.set_index(["bearing", "age_min"])[truth.columns].sort_index()
+            pd.testing.assert_frame_equal(actual, truth)
+        for grouping, filename in [(keys, "scores.csv"), (keys + ["bearing"], "scores_par_roulement.csv")]:
+            same_scores(group_rul(pred, grouping), pd.read_csv(out / filename), grouping)

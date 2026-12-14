@@ -1,4 +1,4 @@
-# Exécutions CPU de la reprise, Python 3.10.14.
+# Exécutions CPU de la reprise, Python 3.10.14 (Linux) et 3.10.22 (Mac arm64).
 numpy==2.2.6
 pandas==2.3.3
 scipy==1.15.3
