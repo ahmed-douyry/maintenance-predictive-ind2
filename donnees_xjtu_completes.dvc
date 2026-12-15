@@ -1,0 +1,6 @@
+outs:
+- md5: 763b24dc783ce6dea271db1d5a00aefb.dir
+  size: 69680683
+  nfiles: 2
+  hash: md5
+  path: donnees_xjtu_completes
