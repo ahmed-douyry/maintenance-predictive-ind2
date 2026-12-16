@@ -1,6 +1,17 @@
 # Maintenance prédictive à étiquettes rares — IND-2
 
-Sur la branche `donnees-dvc-b2`, Git conserve les pointeurs des trois dossiers de données d’entrée. Après clonage, installer DVC avec `uv tool install 'dvc[s3]'`, configurer les identifiants Backblaze B2 dans un profil AWS local, puis lancer `dvc pull -r b2` depuis la racine du dépôt. Cette commande requiert que le responsable ait configuré le remote B2 et effectué le premier `dvc push -r b2`. Le ZIP GitHub de cette branche contient les pointeurs. Pour Colab, transférer le dossier du projet avec les données restaurées.
+Git conserve les pointeurs des trois dossiers d’entrée : `csv/`, `donnees_transfert/` et `donnees_xjtu_completes/`. DVC restaure leur contenu depuis le bucket privé Backblaze B2. Le propriétaire doit effectuer le premier `dvc push -r b2` avant de distribuer cette version.
+
+**Installation par collaborateur, une fois par clone.** Installer DVC avec `uv tool install 'dvc[s3]'` et configurer localement une clé B2 individuelle autorisée à lire et lister le bucket (identifiants S3 via profil AWS ou variables d’environnement). Depuis la racine du dépôt :
+
+```bash
+git config --local core.hooksPath .githooks
+dvc pull -r b2
+```
+
+Si votre clone utilise déjà des hooks personnalisés, intégrer les deux hooks fournis dans la configuration existante. Après une fusion, une avance rapide ou un rebase, Git déclenche la restauration DVC. Un `git pull` déjà à jour ne déclenche aucun hook : pour restaurer des fichiers absents dans ce cas, lancer `dvc pull -r b2`. En cas d’échec réseau, Git peut déjà avoir avancé ; relancer DVC après rétablissement de l’accès.
+
+Pour publier de nouvelles données, lancer `dvc add` sur le dossier modifié, puis `dvc push -r b2` avant de committer et pousser son pointeur Git. Le ZIP GitHub contient les pointeurs ; restaurer les données avant d’utiliser le notebook.
 
 **Ahmed Douyry · Imane Mekkaoui · Yazid Essoktani**
 Master SDIA · ENSET Mohammedia · Intelligence artificielle avancée · 2026-2027
