@@ -15,3 +15,6 @@ rul_reproduction_*/
 
 # Archives officielles XJTU-SY (> 4 Gio), empreintes dans verification/.
 donnees_brutes/
+/csv
+/donnees_transfert
+/donnees_xjtu_completes

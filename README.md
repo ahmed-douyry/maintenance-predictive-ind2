@@ -1,5 +1,7 @@
 # Maintenance prédictive à étiquettes rares — IND-2
 
+Sur la branche `donnees-dvc-b2`, Git conserve les pointeurs des trois dossiers de données d’entrée. Après clonage, installer DVC avec `uv tool install 'dvc[s3]'`, configurer les identifiants Backblaze B2 dans un profil AWS local, puis lancer `dvc pull -r b2` depuis la racine du dépôt. Cette commande requiert que le responsable ait configuré le remote B2 et effectué le premier `dvc push -r b2`. Le ZIP GitHub de cette branche contient les pointeurs. Pour Colab, transférer le dossier du projet avec les données restaurées.
+
 **Ahmed Douyry · Imane Mekkaoui · Yazid Essoktani**
 Master SDIA · ENSET Mohammedia · Intelligence artificielle avancée · 2026-2027
 

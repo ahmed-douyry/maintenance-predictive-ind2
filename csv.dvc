@@ -1,0 +1,6 @@
+outs:
+- md5: 35bf8354e0f4887633df887787f245ad.dir
+  size: 64478223
+  nfiles: 14
+  hash: md5
+  path: csv
