@@ -1,0 +1,6 @@
+outs:
+- md5: 7abe62d628f940b3761999130d4cd082.dir
+  size: 9417165
+  nfiles: 6
+  hash: md5
+  path: donnees_transfert
