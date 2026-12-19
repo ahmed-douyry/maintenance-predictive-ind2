@@ -8,6 +8,7 @@ import torch
 from torch import nn
 from sklearn.ensemble import GradientBoostingClassifier
 from sklearn.metrics import precision_recall_fscore_support,accuracy_score
+from sklearn.utils.class_weight import compute_sample_weight
 from scipy.signal import hilbert
 from scipy.stats import kurtosis,skew
 class Encoder(nn.Module):
@@ -54,8 +55,8 @@ def normalized(x):
 
 def fit_cnn(net,x,y,ids,seed,steps):
     torch.manual_seed(seed)
-    opt=torch.optim.AdamW(net.parameters(),lr=.001)
-    weights=1/torch.bincount(y[ids],minlength=3).float()
+    opt=torch.optim.AdamW(net.parameters(),lr=.001,weight_decay=1e-4)
+    weights=len(ids)/(3*torch.bincount(y[ids],minlength=3).float().clamp_min(1.0))
     for _ in range(steps):
         j=ids[torch.randperm(len(ids))[:32].numpy()]
         loss=nn.functional.cross_entropy(net(x[j]),y[j],weight=weights)
@@ -65,11 +66,11 @@ def fit_cnn(net,x,y,ids,seed,steps):
 def experiment_mfpt(root,out):
     torch.set_num_threads(1)
     out.mkdir(parents=True,exist_ok=False)
-    meta=pd.read_csv(root/"csv/metadonnees_fenetres.csv")
-    features=pd.read_csv(root/"csv/caracteristiques_spectrales.csv").set_index("window_id").loc[meta.window_id].to_numpy()
-    raw=pd.read_csv(root/"csv/signaux_fenetres.csv").set_index("window_id").loc[meta.window_id].to_numpy(np.float32)
-    target=pd.read_csv(root/"donnees_transfert/mfpt.csv")
-    tx=np.load(root/"donnees_transfert/mfpt.npz")["x"]
+    meta=pd.read_csv(root/"data/csv/metadonnees_fenetres.csv")
+    features=pd.read_csv(root/"data/csv/caracteristiques_spectrales.csv").set_index("window_id").loc[meta.window_id].to_numpy()
+    raw=pd.read_csv(root/"data/csv/signaux_fenetres.csv").set_index("window_id").loc[meta.window_id].to_numpy(np.float32)
+    target=pd.read_csv(root/"data/donnees_transfert/mfpt.csv")
+    tx=np.load(root/"data/donnees_transfert/mfpt.npz")["x"]
     tf,_=spectral_features(tx)
     labels=np.array([0,1,3])
     src=np.flatnonzero((meta.split=="train") & meta.label.isin(labels))
@@ -86,12 +87,14 @@ def experiment_mfpt(root,out):
         orders=[rng.permutation(np.flatnonzero((target.split=="train")&(target.label==c))) for c in labels]
         for method in ["gb","scratch","ssl"]:
             if method=="gb":
-                base=GradientBoostingClassifier(n_estimators=60,max_depth=2,random_state=seed).fit(features[src],sy[src])
+                y_src=sy[src].numpy()
+                base=GradientBoostingClassifier(n_estimators=60,max_depth=2,random_state=seed).fit(
+                    features[src],y_src,sample_weight=compute_sample_weight("balanced",y_src))
             else:
                 torch.manual_seed(seed)
                 base=nn.Sequential(Encoder(),nn.Linear(64,3))
                 if method=="ssl":
-                    base[0].load_state_dict(torch.load(root/f"sorties_experience/models/encoder_aug_s{seed}.pt"))
+                    base[0].load_state_dict(torch.load(root/f"outputs/sorties_experience/models/encoder_aug_s{seed}.pt",weights_only=True))
                 base=fit_cnn(base,sx,sy,src,seed,120)
             for fraction in (0.,.01,.05,.2,1.):
                 model=base
@@ -99,8 +102,10 @@ def experiment_mfpt(root,out):
                     ids=np.concatenate([a[:int(np.ceil(len(a)*fraction))] for a in orders])
                     if method=="gb":
                         selections.extend((seed,fraction,int(i),target.file[i]) for i in ids)
+                        y_comb=np.concatenate([sy[src].numpy(),ty[ids].numpy()])
                         model=GradientBoostingClassifier(n_estimators=60,max_depth=2,random_state=seed).fit(
-                            np.concatenate([features[src],tf[ids]]),np.concatenate([sy[src],ty[ids]]))
+                            np.concatenate([features[src],tf[ids]]),y_comb,
+                            sample_weight=compute_sample_weight("balanced",y_comb))
                     else:model=fit_cnn(deepcopy(base),tx,ty,ids,seed,40)
                 stem=out/f"{method}_{seed}_{int(fraction*100)}"
                 if method=="gb":joblib.dump(model,stem.with_suffix(".joblib"),compress=3)

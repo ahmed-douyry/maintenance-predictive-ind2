@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def prepare(archive, output):
     """Conserver une fenêtre synchrone par acquisition et vérifier la couverture."""
-    expected = pd.read_csv(ROOT / "csv/xjtu_sy_vibrations.csv").groupby("bearing").size()
+    expected = pd.read_csv(ROOT / "data/csv/xjtu_sy_vibrations.csv").groupby("bearing").size()
     rows, windows = [], []
     for bearing, count in expected.items():
         folders = list(archive.rglob(bearing))
@@ -44,10 +44,10 @@ def prepare(archive, output):
     if not np.isfinite(x).all():
         raise ValueError("Échantillon vibratoire invalide")
     meta = pd.DataFrame(rows,columns=["bearing","regime","pli","age_min","rul_min","file","sha256"])
-    pilot = pd.read_csv(ROOT / "donnees_transfert/xjtu.csv")
+    pilot = pd.read_csv(ROOT / "data/donnees_transfert/xjtu.csv")
     key = ["bearing","age_min","rul_min","sha256"]
     pd.testing.assert_frame_equal(meta.loc[meta.regime == 1, key].reset_index(drop=True),pilot[key])
-    np.testing.assert_array_equal(x[meta.regime == 1], np.load(ROOT / "donnees_transfert/xjtu.npz")["x"])
+    np.testing.assert_array_equal(x[meta.regime == 1], np.load(ROOT / "data/donnees_transfert/xjtu.npz")["x"])
     output.mkdir(parents=True,exist_ok=False)
     np.savez_compressed(output / "signaux.npz", x=x)
     meta.to_csv(output / "acquisitions.csv",index=False)
@@ -121,10 +121,14 @@ def experience(data, out, par_roulement=False):
     for fold in range(1,6):
         val = fold % 5 + 1
         tr = np.flatnonzero(~meta.pli.isin([fold,val]))
+        va = np.flatnonzero(meta.pli == val)
         te = np.flatnonzero(meta.pli == fold)
         center = x[tr].mean((0,2),keepdim=True)
         scale = x[tr].std((0,2),keepdim=True).clamp_min(1e-8)
         z = (x-center)/scale
+        age_scale = max(float(age[tr].max()), 1.0)
+        target_scale = max(float(y[tr].max()), 1.0)
+        val_data = (z[va], age[va], y[va])
         for seed in SEEDS:
             encoder, losses = contrastive(z[tr],seed)
             histories.extend((fold, seed, i, loss) for i, loss in enumerate(losses))
@@ -145,11 +149,13 @@ def experience(data, out, par_roulement=False):
                 estimates = {"mediane": median-age[te].numpy(), "gb": gb.predict(features[te])}
                 for method in ["scratch","ssl_gele","ssl_ajuste"]:
                     model = train_reg(z,age,y,ids,seed,encoder if method != "scratch" else None,
-                                      frozen=method == "ssl_gele")
-                    torch.save(dict(state=model.state_dict(),mean=center,scale=scale),
+                                      frozen=method == "ssl_gele",
+                                      age_scale=age_scale,target_scale=target_scale,val_data=val_data)
+                    torch.save(dict(state=model.state_dict(),mean=center,scale=scale,
+                                    age_scale=age_scale,target_scale=target_scale),
                                models / f"{method}_{stem}.pt")
                     with torch.no_grad():
-                        estimates[method] = model(z[te],age[te]).numpy()*100
+                        estimates[method] = model(z[te],age[te]).numpy()*target_scale
                 for method, pred in estimates.items():
                     predictions.append(meta.iloc[te][["bearing","age_min","rul_min","pli"]].assign(
                         methode=method,graine=seed,budget=fraction,prediction_min=np.maximum(0,pred)))

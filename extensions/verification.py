@@ -10,7 +10,7 @@ from .analyse import group_rul,classification
 def verify_extensions(root):
     root=Path(root)
     torch.set_num_threads(1)
-    out=root/"resultats_rul_brut"
+    out=root/"outputs/resultats_rul_brut"
     p=pd.read_csv(out/"predictions.csv.gz")
     ann=pd.read_csv(out/"annotations.csv.gz")
     loaded=0
@@ -37,22 +37,24 @@ def verify_extensions(root):
                 actual=joblib.load(stem.with_suffix(".joblib")).predict(tab[test]);loaded+=1
             else:
                 if method=="direct":stem=out/f"xjtu_0_{seed}_100_ssl_ajuste"
-                checkpoint=torch.load(stem.with_suffix(".pt"))
-                model=Regression();model.load_state_dict(checkpoint["state"]);model.eval()
-                with torch.no_grad():actual=model((x[test]-checkpoint["mean"])/checkpoint["scale"],age[test]).numpy()*100
+                checkpoint=torch.load(stem.with_suffix(".pt"),weights_only=True)
+                age_scale=checkpoint.get("age_scale",100.0)
+                target_scale=checkpoint.get("target_scale",100.0)
+                model=Regression(age_scale=age_scale);model.load_state_dict(checkpoint["state"]);model.eval()
+                with torch.no_grad():actual=model((x[test]-checkpoint["mean"])/checkpoint["scale"],age[test]).numpy()*target_scale
                 loaded+=1
             values = np.maximum(0, actual)
             assert np.isfinite(values).all()
             mismatch += int((~np.isclose(values, g.prediction_min, rtol=2e-6, atol=3e-5)).sum())
             largest = max(largest, float(np.abs(values - g.prediction_min).max()))
-    historical=pd.read_csv(root/"sorties_rul/predictions.csv.gz").assign(domain="xjtu_15")
+    historical=pd.read_csv(root/"outputs/sorties_rul/predictions.csv.gz").assign(domain="xjtu_15")
     keys=["domain","methode","budget","graine"]
     scores=group_rul(pd.concat([historical,p]),keys).sort_values(keys)
     saved=pd.read_csv(root/"reference_metrics/rul_scores.csv").sort_values(keys)
     assert len(saved)==159 and scores[keys].reset_index(drop=True).equals(saved[keys].reset_index(drop=True))
     np.testing.assert_allclose(scores.drop(columns=keys),saved.drop(columns=keys),rtol=1e-10,atol=1e-12)
-    mf=pd.read_csv(root/"resultats_mfpt/predictions.csv")
-    m=pd.read_csv(root/"donnees_transfert/mfpt.csv")
+    mf=pd.read_csv(root/"outputs/resultats_mfpt/predictions.csv")
+    m=pd.read_csv(root/"data/donnees_transfert/mfpt.csv")
     assert set(m[m.split=="test"].file).isdisjoint(m[m.split=="train"].file)
     for _,g in mf[mf.domain=="mfpt"].groupby(["method","seed","fraction"]):
         assert len(g)==280 and set(g.row)==set(m.index[m.split=="test"])

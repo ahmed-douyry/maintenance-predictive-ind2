@@ -1,0 +1,6 @@
+outs:
+- md5: acb033035af69a2e451fcf93c1258ab7.dir
+  size: 9873277
+  nfiles: 265
+  hash: md5
+  path: resultats_xjtu_trajectoires

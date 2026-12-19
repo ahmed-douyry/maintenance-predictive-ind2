@@ -18,8 +18,8 @@ def same_scores(actual, expected, keys):
 
 def verify(root):
     root = Path(root)
-    cw = root / "resultats_cwru_acquisitions"
-    meta = partitions(pd.read_csv(root / "csv/metadonnees_fenetres.csv")).set_index("window_id")
+    cw = root / "outputs/resultats_cwru_acquisitions"
+    meta = partitions(pd.read_csv(root / "data/csv/metadonnees_fenetres.csv")).set_index("window_id")
     cfg = json.loads((cw / "configuration.json").read_text())
     selections = json.loads((cw / "label_selections.json").read_text())
     budgets = pd.read_csv(cw / "label_budgets.csv").set_index(["seed","fraction"])
@@ -42,8 +42,8 @@ def verify(root):
         np.testing.assert_array_equal(meta.loc[g.window_id,"label"],g.true)
     same_scores(classification(p,range(4)),pd.read_csv(cw / "scores.csv"),ck)
 
-    out = root / "resultats_xjtu_complets"
-    meta = pd.read_csv(root / "donnees_xjtu_completes/acquisitions.csv")
+    out = root / "outputs/resultats_xjtu_complets"
+    meta = pd.read_csv(root / "data/donnees_xjtu_completes/acquisitions.csv")
     assert meta.groupby("bearing").pli.nunique().eq(1).all()
     assert meta.groupby("pli").bearing.nunique().eq(3).all()
     ends = meta.groupby("bearing").age_min.transform("max")
@@ -78,8 +78,8 @@ def verify_rul_checkpoints(root, par_roulement=False):
     from .pronostic import Regression, vibr_stats
 
     root = Path(root)
-    dataset = root/"donnees_xjtu_completes"
-    out = root/("resultats_xjtu_trajectoires" if par_roulement else "resultats_xjtu_complets")
+    dataset = root/"data/donnees_xjtu_completes"
+    out = root/"outputs"/("resultats_xjtu_trajectoires" if par_roulement else "resultats_xjtu_complets")
     meta = pd.read_csv(dataset/"acquisitions.csv")
     x = torch.from_numpy(np.load(dataset/"signaux.npz")["x"])
     age = torch.tensor(meta.age_min.values,dtype=torch.float32)
@@ -111,11 +111,13 @@ def verify_rul_checkpoints(root, par_roulement=False):
                 ck = torch.load(base.with_suffix(".pt"),weights_only=True)
                 torch.testing.assert_close(ck["mean"],center)
                 torch.testing.assert_close(ck["scale"],scale)
-                model = Regression()
+                age_scale = ck.get("age_scale", 100.0)
+                target_scale = ck.get("target_scale", 100.0)
+                model = Regression(age_scale=age_scale)
                 model.load_state_dict(ck["state"])
                 model.eval()
                 with torch.no_grad():
-                    prediction = model(z,age[test]).numpy()*100
+                    prediction = model(z,age[test]).numpy()*target_scale
                 loaded += 1
             saved = g.set_index(["bearing","age_min"]).loc[indices,"prediction_min"]
             values = np.maximum(prediction, 0)

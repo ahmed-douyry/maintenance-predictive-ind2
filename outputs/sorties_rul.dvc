@@ -1,0 +1,6 @@
+outs:
+- md5: 7c0a9b760e4fb46568d97d57727d350e.dir
+  size: 4545723
+  nfiles: 3
+  hash: md5
+  path: sorties_rul

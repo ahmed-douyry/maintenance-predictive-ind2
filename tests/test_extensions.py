@@ -1,5 +1,12 @@
+from pathlib import Path
+import sys
 import unittest
 import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from extensions.analyse import rul_metrics
 from extensions.preparer import TRUTH
 class Metriques(unittest.TestCase):
@@ -27,9 +34,9 @@ class Partitions(unittest.TestCase):
         from pathlib import Path
         import pandas as pd
         root=Path(__file__).resolve().parents[1]
-        marks=pd.read_csv(root/"resultats_rul_brut/annotations.csv.gz")
+        marks=pd.read_csv(root/"outputs/resultats_rul_brut/annotations.csv.gz")
         for (dom,k,seed),sub in marks.groupby(["domain","pli","graine"]):
-            m=pd.read_csv(root/f"donnees_transfert/{dom}.csv")
+            m=pd.read_csv(root/f"data/donnees_transfert/{dom}.csv")
             if dom=="xjtu":
                 names=sorted(m.bearing.unique())
                 allowed=~m.bearing.isin([names[k],names[(k+1)%5]])
@@ -44,7 +51,7 @@ class Partitions(unittest.TestCase):
     def test_femto_endpoints(self):
         from pathlib import Path
         import pandas as pd
-        p=Path(__file__).resolve().parents[1]/"donnees_transfert/femto.csv"
+        p=Path(__file__).resolve().parents[1]/"data/donnees_transfert/femto.csv"
         m=pd.read_csv(p); g=m[m.split=="Test_set"]
         self.assertTrue(g.bearing.is_unique)
         self.assertEqual(set(g.bearing),set(TRUTH))
@@ -68,7 +75,7 @@ class Reprise(unittest.TestCase):
         from pathlib import Path
         import pandas as pd
         from extensions.acquisitions import partitions
-        meta=pd.read_csv(Path(__file__).resolve().parents[1]/"csv/metadonnees_fenetres.csv")
+        meta=pd.read_csv(Path(__file__).resolve().parents[1]/"data/csv/metadonnees_fenetres.csv")
         split=partitions(meta)
         self.assertEqual(split.groupby("record_id").split.nunique().max(),1)
         meta.loc[0,"load"]=1
@@ -79,7 +86,7 @@ class Reprise(unittest.TestCase):
         from pathlib import Path
         import pandas as pd
         root=Path(__file__).resolve().parents[1]
-        full=root/"donnees_xjtu_completes"
+        full=root/"data/donnees_xjtu_completes"
         meta=pd.read_csv(full/"acquisitions.csv")
         x=np.load(full/"signaux.npz")["x"]
         self.assertEqual(x.shape,(9216,2,1024))
@@ -87,16 +94,16 @@ class Reprise(unittest.TestCase):
         for _,g in meta.groupby("bearing"):
             np.testing.assert_array_equal(g.age_min,np.arange(len(g)))
             np.testing.assert_array_equal(g.rul_min,np.arange(len(g)-1,-1,-1))
-        pilot=pd.read_csv(root/"donnees_transfert/xjtu.csv")
+        pilot=pd.read_csv(root/"data/donnees_transfert/xjtu.csv")
         self.assertEqual(meta.loc[meta.regime==1,"sha256"].to_list(),pilot.sha256.to_list())
-        np.testing.assert_array_equal(x[meta.regime==1],np.load(root/"donnees_transfert/xjtu.npz")["x"])
+        np.testing.assert_array_equal(x[meta.regime==1],np.load(root/"data/donnees_transfert/xjtu.npz")["x"])
 
     def test_mfpt_cible_seule_cohorte(self):
         from pathlib import Path
         import pandas as pd
         root=Path(__file__).resolve().parents[1]
-        p=pd.read_csv(root/"resultats_transfert_reprise/comparaison/predictions.csv.gz")
-        meta=pd.read_csv(root/"donnees_transfert/mfpt.csv")
+        p=pd.read_csv(root/"outputs/resultats_transfert_reprise/comparaison/predictions.csv.gz")
+        meta=pd.read_csv(root/"data/donnees_transfert/mfpt.csv")
         cohort=meta.index[meta.split=="test"]
         target=p[p.method=="scratch_cible"]
         self.assertEqual(target.groupby(["seed","fraction"]).ngroups,12)
@@ -114,8 +121,8 @@ class TrajectoiresAnnotees(unittest.TestCase):
         from extensions.xjtu_complet import budgets_roulements
 
         root = Path(__file__).resolve().parents[1]
-        out = root / "resultats_xjtu_trajectoires"
-        meta = pd.read_csv(root / "donnees_xjtu_completes/acquisitions.csv")
+        out = root / "outputs/resultats_xjtu_trajectoires"
+        meta = pd.read_csv(root / "data/donnees_xjtu_completes/acquisitions.csv")
         marks = pd.read_csv(out / "annotations.csv.gz").groupby(["pli", "graine", "budget"])
         self.assertEqual(marks.ngroups, 60)
         for fold in range(1, 6):

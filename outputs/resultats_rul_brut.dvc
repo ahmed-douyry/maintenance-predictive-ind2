@@ -1,0 +1,6 @@
+outs:
+- md5: 2de72827888620067e1ddd15234ee05d.dir
+  size: 4284062
+  nfiles: 303
+  hash: md5
+  path: resultats_rul_brut

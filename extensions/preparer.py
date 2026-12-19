@@ -12,7 +12,7 @@ import pandas as pd
 from scipy.io import loadmat
 from scipy.signal import resample_poly
 
-OUT = Path("donnees_transfert")
+OUT = Path(__file__).resolve().parents[1] / "data/donnees_transfert"
 MFPT = "mathworks/RollingElementBearingFaultDiagnosis-Data"
 PHM = "Lucky-Loek/ieee-phm-2012-data-challenge-dataset"
 REVS = {MFPT:"d3efefb6ce84fa1ee6c0311f80f7c89cf903ad1d",PHM:"129d43e0aa71e1da992bb4c0f69d54fd990c58cf"}
@@ -87,6 +87,6 @@ def femto():
     with ThreadPoolExecutor(8) as pool: save("femto",pool.map(extract,jobs))
 
 if __name__=="__main__":
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     mfpt()
     femto()

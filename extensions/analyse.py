@@ -41,8 +41,8 @@ def classification(frame,labels):
 
 def analyse(root,out):
     out.mkdir(parents=True,exist_ok=True)
-    raw=pd.read_csv(root/"resultats_rul_brut/predictions.csv.gz")
-    hist=pd.read_csv(root/"sorties_rul/predictions.csv.gz").assign(domain="xjtu_15")
+    raw=pd.read_csv(root/"outputs/resultats_rul_brut/predictions.csv.gz")
+    hist=pd.read_csv(root/"outputs/sorties_rul/predictions.csv.gz").assign(domain="xjtu_15")
     keys=["domain","methode","budget","graine"]
     allpred=pd.concat([raw,hist],ignore_index=True)
     assert not allpred.duplicated(keys+["bearing","age_min"]).any()
@@ -51,15 +51,15 @@ def analyse(root,out):
         for _,v in g.groupby(keys[1:]):
             assert set(zip(v.bearing,v.age_min))==expected
     scores=group_rul(allpred,keys)
-    audit=scores[scores.domain=="xjtu_15"].merge(pd.read_csv(root/"sorties_rul/scores.csv"),
+    audit=scores[scores.domain=="xjtu_15"].merge(pd.read_csv(root/"outputs/sorties_rul/scores.csv"),
                 on=keys[1:],validate="one_to_one",suffixes=("","_old"))
     assert len(audit)==24 and np.allclose(audit.NASA,audit.NASA_old,rtol=1e-12,atol=0)
     assert np.allclose(audit.RMSE,audit.RMSE_min)
     scores.to_csv(out/"rul_scores.csv",index=False)
     group_rul(allpred,keys+["bearing"]).to_csv(out/"rul_par_roulement.csv",index=False)
     scores.groupby(keys[:3])[["RMSE","NASA","MAE","R2","NASA_moyen","log10_NASA"]].agg(["mean","std"]).to_csv(out/"rul_synthese.csv")
-    diag=pd.read_csv(root/"sorties_experience/predictions.csv")
-    mfpt=pd.read_csv(root/"resultats_mfpt/predictions.csv")
+    diag=pd.read_csv(root/"outputs/sorties_experience/predictions.csv")
+    mfpt=pd.read_csv(root/"outputs/resultats_mfpt/predictions.csv")
     cw=classification(diag,[0,1,2,3])
     cw.to_csv(out/"cwru_scores.csv",index=False)
     cw.drop(columns="seed").groupby(["domain","method","fraction"]).agg(["mean","std"]).to_csv(out/"cwru_synthese.csv")
@@ -67,10 +67,10 @@ def analyse(root,out):
     mf.to_csv(out/"mfpt_scores.csv",index=False)
     piv=mf[mf.fraction==0].pivot(index=["method","seed"],columns="domain",values="macro_f1")
     piv.assign(ecart=piv.cwru_2hp-piv.mfpt).to_csv(out/"ecart_inter_machine.csv")
-    budgets=pd.read_csv(root/"sorties_experience/label_budgets.csv")[["seed","fraction","total_labeled"]]
-    window_meta=pd.read_csv(root/"csv/metadonnees_fenetres.csv").set_index("window_id")
+    budgets=pd.read_csv(root/"outputs/sorties_experience/label_budgets.csv")[["seed","fraction","total_labeled"]]
+    window_meta=pd.read_csv(root/"data/csv/metadonnees_fenetres.csv").set_index("window_id")
     counts=[]
-    for selected in json.loads((root/"sorties_experience/label_selections.json").read_text()):
+    for selected in json.loads((root/"outputs/sorties_experience/label_selections.json").read_text()):
         train=window_meta.loc[selected["train_window_ids"],"record_id"]
         val=window_meta.loc[selected["validation_window_ids"],"record_id"]
         counts.append(dict(graine=selected["seed"],budget=selected["fraction"],fenetres=len(train)+len(val),
@@ -86,8 +86,10 @@ def analyse(root,out):
         gain_moyen=("gain","mean"),ecart_type=("gain","std"),graines_gain_positif=("gain",lambda v:(v>0).sum()),
         annotations_en_moins=("annotations_en_moins","first")).to_csv(out/"efficacite_appariee.csv")
     mf.drop(columns="seed").groupby(["domain","method","fraction"]).agg(["mean","std"]).to_csv(out/"mfpt_synthese.csv")
-    marks=pd.read_csv(root/"resultats_rul_brut/annotations.csv.gz")
+    marks=pd.read_csv(root/"outputs/resultats_rul_brut/annotations.csv.gz")
     marks.groupby(["domain","pli","graine","budget"]).agg(acquisitions=("row","size"),
         roulements_annotes=("bearing","nunique")).to_csv(out/"budgets_rul.csv")
     return scores,mf
-if __name__=="__main__":analyse(Path.cwd(),Path("reports/analyse_scientifique"))
+if __name__=="__main__":
+    _root=Path(__file__).resolve().parents[1]
+    analyse(_root,_root/"reports/analyse_scientifique")

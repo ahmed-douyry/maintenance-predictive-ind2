@@ -1,0 +1,6 @@
+outs:
+- md5: e0dddc264b167b93b0e8d48c9ac2ae01.dir
+  size: 9951739
+  nfiles: 264
+  hash: md5
+  path: resultats_xjtu_complets

@@ -26,7 +26,7 @@ def partitions(meta):
 
 def notebook_training(root):
     """Charger uniquement imports et définitions de la partie CWRU autonome."""
-    notebook = json.loads((root / "Maintenance_predictive_IND2_complet.ipynb").read_text())
+    notebook = json.loads((root / "notebooks/Maintenance_predictive_IND2_complet.ipynb").read_text())
     scope = {}
     for cell in notebook["cells"]:
         if cell["cell_type"] != "code":
@@ -42,11 +42,11 @@ def notebook_training(root):
 
 
 def run(root, out):
-    meta = partitions(pd.read_csv(root / "csv/metadonnees_fenetres.csv"))
-    waves = pd.read_csv(root / "csv/signaux_fenetres.csv", float_precision="round_trip")
+    meta = partitions(pd.read_csv(root / "data/csv/metadonnees_fenetres.csv"))
+    waves = pd.read_csv(root / "data/csv/signaux_fenetres.csv", float_precision="round_trip")
     x = np.ascontiguousarray(waves.set_index("window_id").loc[meta.window_id].to_numpy(np.float32))
     fns = notebook_training(root)
-    cfg = json.loads((root / "sorties_experience/config_frozen.json").read_text())
+    cfg = json.loads((root / "outputs/sorties_experience/config_frozen.json").read_text())
     cfg.update(name="cwru_acquisitions", seeds=[17, 42, 2026, 71, 103], threads=1,
                source_loads=[0], validation_loads=[1], pretrain_epochs=10, supervised_epochs=20)
     out.mkdir(parents=True, exist_ok=False)

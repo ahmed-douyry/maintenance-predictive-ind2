@@ -1,5 +1,7 @@
 .venv/
 __pycache__/
+*.pyc
+.pytest_cache/
 .ipynb_checkpoints/
 .DS_Store
 *.log
@@ -7,14 +9,28 @@ __pycache__/
 mat_originaux/
 sorties_experience_*/
 reproductions/
-verification/dernier_audit.json
-verification/dernier_audit_*.json
 analyse_reproduction_*/
 transfert_reproduction_*/
 rul_reproduction_*/
 
-# Archives officielles XJTU-SY (> 4 Gio), empreintes dans verification/.
+# Archives officielles XJTU-SY (> 4 Gio), empreintes dans reports/verification/.
 donnees_brutes/
-/csv
-/donnees_transfert
-/donnees_xjtu_completes
+
+# Données suivies par DVC
+data/csv/
+data/donnees_transfert/
+data/donnees_xjtu_completes/
+
+# Dossiers de résultats et de modèles suivis par DVC
+outputs/resultats_colab_roulements/
+outputs/resultats_cwru_acquisitions/
+outputs/resultats_mfpt/
+outputs/resultats_rul_brut/
+outputs/resultats_transfert_reprise/
+outputs/resultats_xjtu_complets/
+outputs/resultats_xjtu_trajectoires/
+outputs/sorties_experience/
+outputs/sorties_rul/
+
+# Rapports et exports locaux
+/reports/

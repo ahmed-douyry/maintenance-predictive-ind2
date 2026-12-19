@@ -1,0 +1,6 @@
+outs:
+- md5: 25a8159d2b668936aea6dfebc4d1cdd6.dir
+  size: 14829307
+  nfiles: 231
+  hash: md5
+  path: resultats_cwru_acquisitions

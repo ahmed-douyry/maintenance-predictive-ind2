@@ -1,0 +1,6 @@
+outs:
+- md5: 55000d15b687c8e1b284c41b1b7ca5b9.dir
+  size: 9913797
+  nfiles: 264
+  hash: md5
+  path: resultats_colab_roulements

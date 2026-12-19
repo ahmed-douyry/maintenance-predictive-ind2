@@ -8,7 +8,7 @@ import torch
 
 def figures(root,out):
     d=pd.read_csv(out/"rul_scores.csv")
-    r=pd.read_csv(root/"resultats_rul_brut/predictions.csv.gz")
+    r=pd.read_csv(root/"outputs/resultats_rul_brut/predictions.csv.gz")
     m=pd.read_csv(out/"mfpt_scores.csv")
     def finish(fig,name):
         fig.tight_layout()
@@ -43,7 +43,7 @@ def figures(root,out):
     finish(fig,"pronostic_budgets")
     fig,axes=plt.subplots(2,3,figsize=(12,6))
     selected=r[(r.domain=="xjtu")&(r.methode=="ssl_ajuste")&(r.graine==17)&(r.budget==.05)]
-    vib=pd.read_csv(root/"csv/xjtu_sy_vibrations.csv")
+    vib=pd.read_csv(root/"data/csv/xjtu_sy_vibrations.csv")
     for ax,(bearing,g) in zip(axes.flat,selected.groupby("bearing")):
         ax.plot(g.age_min,g.rul_min,label="RUL réelle")
         ax.plot(g.age_min,g.prediction_min,label="SSL ajusté")
@@ -64,12 +64,12 @@ def figures(root,out):
     ax.set(ylabel="Macro-F1 (3 classes)",ylim=(0,1.03));ax.legend()
     finish(fig,"transfert_mfpt")
     fig,ax=plt.subplots(figsize=(8,3))
-    history=pd.read_csv(root/"resultats_rul_brut/convergence.csv")
+    history=pd.read_csv(root/"outputs/resultats_rul_brut/convergence.csv")
     for seed,g in history[history.pli==0].groupby("graine"):ax.plot(g.step,g.loss,label=str(seed),alpha=.7)
     ax.set(xlabel="Pas d’optimisation",ylabel="NT-Xent",title="Pré-entraînement du premier pli XJTU-SY");ax.legend()
     finish(fig,"convergence_ssl")
     from sklearn.metrics import ConfusionMatrixDisplay
-    mp=pd.read_csv(root/"resultats_mfpt/predictions.csv")
+    mp=pd.read_csv(root/"outputs/resultats_mfpt/predictions.csv")
     fig,axes=plt.subplots(1,2,figsize=(9,4))
     for ax,f in zip(axes,[0,.05]):
         g=mp[(mp.domain=="mfpt")&(mp.method=="ssl")&(mp.seed==17)&(mp.fraction==f)]
@@ -89,9 +89,9 @@ def figures(root,out):
     finish(fig,"architecture_rul")
 
 def projections(root,out,regression):
-    meta=pd.read_csv(root/"donnees_transfert/xjtu.csv")
-    x=torch.from_numpy(np.load(root/"donnees_transfert/xjtu.npz")["x"])
-    ck=torch.load(root/"resultats_rul_brut/xjtu_0_17_5_ssl_gele.pt")
+    meta=pd.read_csv(root/"data/donnees_transfert/xjtu.csv")
+    x=torch.from_numpy(np.load(root/"data/donnees_transfert/xjtu.npz")["x"])
+    ck=torch.load(root/"outputs/resultats_rul_brut/xjtu_0_17_5_ssl_gele.pt",weights_only=True)
     model=regression();model.load_state_dict(ck["state"])
     with torch.no_grad():v=model.encoder((x-ck["mean"])/ck["scale"]).numpy()
     train=~meta.bearing.isin(["Bearing1_1","Bearing1_2"])

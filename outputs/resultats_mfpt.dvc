@@ -1,0 +1,6 @@
+outs:
+- md5: 09b010c7ea7d7a4fad72955d82cbcbb8.dir
+  size: 4543266
+  nfiles: 47
+  hash: md5
+  path: resultats_mfpt

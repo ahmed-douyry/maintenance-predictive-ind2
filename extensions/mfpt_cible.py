@@ -13,9 +13,9 @@ from .diagnostic import Encoder, experiment_mfpt, fit_cnn, normalized
 def cible(root, source_run, out):
     out.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(1)
-    target = pd.read_csv(root/"donnees_transfert/mfpt.csv")
+    target = pd.read_csv(root/"data/donnees_transfert/mfpt.csv")
     classes = np.array([0,1,3])
-    x = normalized(np.load(root/"donnees_transfert/mfpt.npz")["x"])
+    x = normalized(np.load(root/"data/donnees_transfert/mfpt.npz")["x"])
     y = torch.tensor(np.searchsorted(classes,target.label))
     marks = pd.read_csv(source_run/"annotations.csv")
     test = np.flatnonzero(target.split=="test")

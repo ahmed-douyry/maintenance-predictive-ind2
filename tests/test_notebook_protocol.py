@@ -16,7 +16,7 @@ from torch import nn
 from torch.nn import functional as F
 
 ROOT=Path(__file__).resolve().parents[1]
-CELLS=json.loads((ROOT/'Maintenance_predictive_IND2_complet.ipynb').read_text())['cells']
+CELLS=json.loads((ROOT/'notebooks/Maintenance_predictive_IND2_complet.ipynb').read_text())['cells']
 NAMES={'nested_subset','normalize_windows','intervals','make_windows','audit_splits',
        'read_signal','Encoder','Classifier','augment','nt_xent','seed_everything'}
 NAMESPACE={'np':np,'pd':pd,'torch':torch,'nn':nn,'F':F,'deepcopy':deepcopy,

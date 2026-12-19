@@ -1,0 +1,6 @@
+outs:
+- md5: dadb4227afff7bbffca23d331a130930.dir
+  size: 35024898
+  nfiles: 159
+  hash: md5
+  path: sorties_experience
